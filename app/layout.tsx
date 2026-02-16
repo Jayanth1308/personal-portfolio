@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Jayanth G B | Blockchain DevOps Engineer",
   description:
-    "Portfolio of Jayanth G B, a Blockchain DevOps Engineer specializing in scalable Full Node & RPC infrastructure, Kubernetes, Terraform, and multi-cloud systems.",
+    "Blockchain DevOps Engineer specializing in RPC infrastructure, multi-cloud automation (GCP & DigitalOcean), Kubernetes workloads, monitoring systems, and FinOps optimization.",
   keywords: [
     "Blockchain DevOps",
     "DevOps Engineer",
@@ -36,8 +36,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Jayanth G B | Blockchain DevOps Engineer",
     description:
-      "Building scalable blockchain infrastructure, high-availability RPC systems, and multi-cloud platforms.",
-    url: "https://your-vercel-domain.vercel.app",
+      "Blockchain DevOps Engineer specializing in RPC infrastructure, multi-cloud automation (GCP & DigitalOcean), Kubernetes workloads, monitoring systems, and FinOps optimization.",
+    url: "https://jayanthgb.vercel.app",
     siteName: "Jayanth G B Portfolio",
     images: [
       {
@@ -54,11 +54,11 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Jayanth G B | Blockchain DevOps Engineer",
     description:
-      "Blockchain DevOps Engineer focused on scalable RPC infrastructure, Kubernetes, and multi-cloud systems.",
+      "Blockchain DevOps Engineer specializing in RPC infrastructure, multi-cloud automation (GCP & DigitalOcean), Kubernetes workloads, monitoring systems, and FinOps optimization.",
     images: ["/og-image.png"],
   },
   alternates: {
-    canonical: "https://your-vercel-domain.vercel.app",
+    canonical: "https://jayanthgb.vercel.app",
   },
 };
 

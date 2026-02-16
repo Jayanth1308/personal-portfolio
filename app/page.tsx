@@ -10,6 +10,12 @@ export default function Home() {
       <header className="sticky top-0 z-20 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
+            <div className="relative flex h-9 w-9 items-center justify-center rounded-full border border-sky-500/50 bg-slate-900/70 shadow-sm shadow-sky-900/60">
+              <div className="absolute inset-0 rounded-full border border-sky-500/20 logo-orbit" />
+              <span className="text-xs font-semibold tracking-wide text-sky-100">
+                JG
+              </span>
+            </div>
             <div className="flex flex-col">
               <span className="text-xs font-mono uppercase tracking-[0.25em] text-slate-400">
                 Portfolio
@@ -32,9 +38,6 @@ export default function Home() {
               </a>
               <a href="#experience" className="hover:text-sky-400">
                 Experience
-              </a>
-              <a href="#architecture" className="hover:text-sky-400">
-                Architecture
               </a>
               <a href="#education" className="hover:text-sky-400">
                 Education
@@ -301,58 +304,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Architecture */}
-        <section
-          id="architecture"
-          className="rounded-2xl border border-slate-800 bg-slate-950/60 p-6 shadow-lg shadow-slate-950/40 sm:p-8"
-        >
-          <div className="flex items-center gap-3">
-            <h2 className="text-lg font-semibold text-slate-50">
-              Reference Architecture
-            </h2>
-            <span className="h-px flex-1 bg-gradient-to-r from-amber-400/60 to-transparent" />
-          </div>
-          <p className="mt-2 text-sm text-slate-300">
-            A simplified view of how users interact with resilient RPC
-            infrastructure and how observability is built in.
-          </p>
-          <div className="mt-6 overflow-x-auto">
-            <div className="flex min-w-max items-center gap-3 text-xs sm:text-sm">
-              <ArchitectureNode label="User" accent="sky" />
-              <ArchitectureArrow />
-              <ArchitectureNode label="Load Balancer" accent="violet" />
-              <ArchitectureArrow />
-              <ArchitectureNode label="RPC Nodes" accent="emerald" />
-              <ArchitectureArrow />
-              <ArchitectureNode label="Monitoring" accent="amber" />
-              <ArchitectureArrow />
-              <ArchitectureNode label="Alerting" accent="rose" />
-            </div>
-          </div>
-          <ul className="mt-4 grid gap-3 text-xs text-slate-300 sm:text-sm md:grid-cols-3">
-            <li className="rounded-lg border border-slate-800 bg-slate-950/40 p-3">
-              <p className="font-medium text-slate-100">Resilience</p>
-              <p className="mt-1">
-                Load-balanced RPC endpoints with health checks and failover.
-              </p>
-            </li>
-            <li className="rounded-lg border border-slate-800 bg-slate-950/40 p-3">
-              <p className="font-medium text-slate-100">Observability</p>
-              <p className="mt-1">
-                Metrics, logs, and traces feeding into dashboards and on-call
-                alerts.
-              </p>
-            </li>
-            <li className="rounded-lg border border-slate-800 bg-slate-950/40 p-3">
-              <p className="font-medium text-slate-100">Automation</p>
-              <p className="mt-1">
-                Declarative infra with Terraform & Ansible, integrated with
-                CI/CD.
-              </p>
-            </li>
-          </ul>
-        </section>
-
         {/* Education */}
         <section
           id="education"
@@ -428,7 +379,9 @@ function TechCard({ title, items }: TechCardProps) {
       <h3 className="text-sm font-semibold text-slate-100">{title}</h3>
       <ul className="space-y-1 text-xs text-slate-300 sm:text-sm">
         {items.map((item) => (
-          <li key={item}>{item}</li>
+          <li key={item} className="flex items-center gap-2">
+            <span>{item}</span>
+          </li>
         ))}
       </ul>
     </div>
@@ -476,28 +429,4 @@ type ArchitectureNodeProps = {
   accent: "sky" | "violet" | "emerald" | "amber" | "rose";
 };
 
-function ArchitectureNode({ label, accent }: ArchitectureNodeProps) {
-  const accentMap: Record<ArchitectureNodeProps["accent"], string> = {
-    sky: "from-sky-500/20 to-sky-400/10 border-sky-500/40",
-    violet: "from-violet-500/20 to-violet-400/10 border-violet-500/40",
-    emerald: "from-emerald-500/20 to-emerald-400/10 border-emerald-500/40",
-    amber: "from-amber-500/20 to-amber-400/10 border-amber-500/40",
-    rose: "from-rose-500/20 to-rose-400/10 border-rose-500/40",
-  };
-
-  return (
-    <div
-      className={`rounded-xl border bg-gradient-to-br px-4 py-3 text-center text-xs font-medium text-slate-100 shadow-sm ${accentMap[accent]}`}
-    >
-      {label}
-    </div>
-  );
-}
-
-function ArchitectureArrow() {
-  return (
-    <div className="flex items-center justify-center text-slate-500">
-      <span className="text-lg">→</span>
-    </div>
-  );
-}
+// Architecture section removed
