@@ -315,7 +315,7 @@ export default function Home() {
           </div>
           <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950/40 p-4 sm:p-5">
             <p className="text-sm font-semibold text-slate-100 sm:text-base">
-              Bachelor of Technology – Mechanical Engineering
+              Bachelor of Engineering – Robotics and Automation Engineering
             </p>
             <p className="mt-1 text-sm text-slate-300">
               United Institute of Technology
