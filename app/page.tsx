@@ -81,9 +81,6 @@ export default function Home() {
             <p className="text-base leading-relaxed text-slate-300 sm:text-lg">
               I design, deploy, and optimize high-availability Full Node and RPC infrastructure across multi-cloud environments, reducing operational overhead and improving reliability.
             </p>
-            <p className="text-sm text-slate-400">
-              Previously worked on blockchain infrastructure, RPC endpoints, validator systems, and multi-cloud deployments.
-            </p>
             <div className="mt-6 rounded-lg border border-slate-700/80 bg-slate-900/50 p-4">
               <p className="text-sm font-medium text-slate-200 sm:text-base">
                 Blockchain-focused DevOps / Site Reliability Engineer specializing in production-grade RPC and validator infrastructure across multi-cloud environments (GCP, DigitalOcean).
