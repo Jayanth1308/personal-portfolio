@@ -13,11 +13,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Jayanth G B | Blockchain DevOps Engineer",
+  title: "Jayanth G B | DevOps / SRE (Blockchain Infrastructure)",
   description:
-    "Blockchain DevOps Engineer specializing in RPC infrastructure, multi-cloud automation (GCP & DigitalOcean), Kubernetes workloads, monitoring systems, and FinOps optimization.",
+    "DevOps / Site Reliability Engineer specializing in blockchain infrastructure, RPC endpoints, multi-cloud automation (GCP & DigitalOcean), Kubernetes workloads, observability, and FinOps optimization.",
   keywords: [
-    "Blockchain DevOps",
+    "DevOps / SRE",
     "DevOps Engineer",
     "Blockchain Infrastructure",
     "RPC Nodes",

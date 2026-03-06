@@ -77,3 +77,34 @@ a:hover {
   transform-origin: center;
 }
 
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ATS-friendly print: clean, high-contrast, single column */
+@media print {
+  @page {
+    margin: 12mm;
+    /* Browser adds date, title, URL, page number in the margin area.
+       User must disable "Headers and footers" in the print dialog for a clean PDF. */
+  }
+  .no-print,
+  .no-print *,
+  .cv-download-toolbar {
+    display: none !important;
+  }
+  .cv-page,
+  .cv-page * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body {
+    background: #fff;
+    color: #111;
+  }
+  a[href]::after {
+    content: none;
+  }
+}
+

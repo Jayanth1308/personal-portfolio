@@ -1,5 +1,6 @@
 const sections = {
   experience: "experience",
+  cv: "cv",
   contact: "contact",
 };
 
@@ -30,17 +31,23 @@ export default function Home() {
               <a href="#hero" className="hover:text-sky-400">
                 Overview
               </a>
+              <a href="#process" className="hover:text-sky-400">
+                Process
+              </a>
               <a href="#summary" className="hover:text-sky-400">
-                Profile
+                Summary
               </a>
               <a href="#stack" className="hover:text-sky-400">
-                Tech Stack
+                Skills
               </a>
               <a href="#experience" className="hover:text-sky-400">
                 Experience
               </a>
               <a href="#education" className="hover:text-sky-400">
                 Education
+              </a>
+              <a href="/cv" className="hover:text-sky-400">
+                CV
               </a>
               <a href="#contact" className="hover:text-sky-400">
                 Contact
@@ -50,140 +57,142 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="mx-auto flex max-w-5xl flex-col gap-20 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <main className="mx-auto flex max-w-6xl flex-col gap-24 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         {/* Hero */}
         <section
           id="hero"
-          className="grid gap-10 rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900/80 via-slate-950 to-slate-950/80 p-6 shadow-xl shadow-slate-950/40 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:items-center sm:p-8 animate-fade-in-up"
+          className="animate-fade-in-up"
         >
-          <div>
-            <p className="mb-4 text-xs font-mono uppercase tracking-[0.3em] text-slate-400">
-              Blockchain DevOps Engineer
+          <div className="mb-6">
+            <p className="mb-6 text-sm font-mono uppercase tracking-[0.3em] text-slate-400">
+              Introduction
             </p>
-            <h1 className="text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl lg:text-5xl">
-              Jayanth{" "}
+            <h1 className="text-4xl font-semibold tracking-tight text-slate-50 sm:text-5xl lg:text-6xl">
+              I'm{" "}
               <span className="bg-gradient-to-r from-sky-400 to-emerald-400 bg-clip-text text-transparent">
-                G B
+                Jayanth G B
               </span>
             </h1>
-            <p className="mt-2 text-sm font-medium text-slate-200 sm:text-base">
-              Supra - DevOps Engineer (Blockchain) | RPC &amp; Full Node Infrastructure | SSO | Kubernetes • Terraform • Ansible | Multi-Cloud (GCP, DigitalOcean) | FinOps
+          </div>
+          <div className="mb-8 max-w-3xl space-y-4">
+            <p className="text-lg leading-relaxed text-slate-200 sm:text-xl">
+              DevOps / Site Reliability Engineer (Blockchain Infrastructure) building scalable RPC platforms, multi-cloud automation (GCP & DigitalOcean), Kubernetes workloads, monitoring systems, and FinOps optimization.
             </p>
-            <p className="mt-4 max-w-xl text-sm text-slate-300 sm:text-base">
-              I design, deploy, and optimize high-availability Full Node and RPC
-              infrastructure across multi-cloud environments.
+            <p className="text-base leading-relaxed text-slate-300 sm:text-lg">
+              I design, deploy, and optimize high-availability Full Node and RPC infrastructure across multi-cloud environments, reducing operational overhead and improving reliability.
             </p>
-            <div className="mt-6 inline-flex items-center rounded-full border border-slate-700 bg-slate-900/60 px-3 py-1 text-xs text-slate-300 sm:text-sm">
-              Focus: Reliability · Cost-efficiency · Observability
-            </div>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <a
-                href={`#${sections.experience}`}
-                className="inline-flex items-center justify-center rounded-full bg-sky-500 px-6 py-2 text-sm font-medium text-slate-950 shadow-sm transition hover:bg-sky-400"
-              >
-                View Experience
-              </a>
-              <a
-                href={`#${sections.contact}`}
-                className="inline-flex items-center justify-center rounded-full border border-slate-700 px-6 py-2 text-sm font-medium text-slate-100 transition hover:border-sky-500 hover:text-sky-300"
-              >
-                Contact
-              </a>
+            <p className="text-sm text-slate-400">
+              Previously worked on blockchain infrastructure, RPC endpoints, validator systems, and multi-cloud deployments.
+            </p>
+            <div className="mt-6 rounded-lg border border-slate-700/80 bg-slate-900/50 p-4">
+              <p className="text-sm font-medium text-slate-200 sm:text-base">
+                Blockchain-focused DevOps / Site Reliability Engineer specializing in production-grade RPC and validator infrastructure across multi-cloud environments (GCP, DigitalOcean).
+                Experienced in operating 100+ validator nodes and 50+ RPC endpoints with approximately 95–99% uptime, backed by real-time observability, incident response, and on-call readiness.
+                Consistently optimizes cloud spend, achieving up to 70% infrastructure cost reduction through right-sizing, FinOps analysis, and effective use of managed services.
+              </p>
             </div>
           </div>
-
-          <div className="space-y-4 rounded-2xl border border-slate-700 bg-slate-900/70 p-5 text-xs text-slate-300 shadow-lg shadow-slate-950/60 sm:text-sm">
-            <h2 className="text-sm font-semibold text-slate-100">
-              At a glance
-            </h2>
-            <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div>
-                <dt className="text-[11px] uppercase tracking-wide text-slate-400">
-                  Focus
-                </dt>
-                <dd>Blockchain infrastructure, RPC & Validators</dd>
-              </div>
-              <div>
-                <dt className="text-[11px] uppercase tracking-wide text-slate-400">
-                  Platforms
-                </dt>
-                <dd>GCP, DigitalOcean, multi-cloud</dd>
-              </div>
-              <div>
-                <dt className="text-[11px] uppercase tracking-wide text-slate-400">
-                  Tooling
-                </dt>
-                <dd>Kubernetes, Docker, Terraform, Ansible</dd>
-              </div>
-              <div>
-                <dt className="text-[11px] uppercase tracking-wide text-slate-400">
-                  Observability
-                </dt>
-                <dd>Grafana, alerting, FinOps initiatives</dd>
-              </div>
-            </dl>
+          <div className="flex flex-wrap gap-4">
+            <a
+              href={`#${sections.experience}`}
+              className="inline-flex items-center justify-center rounded-full bg-sky-500 px-8 py-3 text-sm font-medium text-slate-950 shadow-sm transition hover:bg-sky-400"
+            >
+              View Experience
+            </a>
+            <a
+              href={`#${sections.contact}`}
+              className="inline-flex items-center justify-center rounded-full border border-slate-700 px-8 py-3 text-sm font-medium text-slate-100 transition hover:border-sky-500 hover:text-sky-300"
+            >
+              Contact
+            </a>
           </div>
         </section>
 
-        {/* Key Highlights for Recruiters */}
-        <section className="grid gap-4 rounded-2xl border border-slate-800 bg-slate-950/60 p-5 shadow-lg shadow-slate-950/40 sm:grid-cols-3 sm:p-6">
-          <div className="space-y-2">
-            <p className="text-xs font-mono uppercase tracking-[0.25em] text-slate-400">
-              What I deliver
+        {/* Process Section */}
+        <section id="process">
+          <div className="mb-8">
+            <p className="mb-2 text-sm font-mono uppercase tracking-[0.3em] text-slate-400">
+              My Infrastructure Process
             </p>
-            <p className="text-sm font-semibold text-slate-50">
-              Production-ready blockchain platforms
-            </p>
-            <p className="text-xs text-slate-300 sm:text-sm">
-              Design and operate reliable Full Node &amp; RPC stacks that can handle
-              real traffic, on-call demands, and upgrades.
-            </p>
+            <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
+              Process is Everything
+            </h2>
           </div>
-          <div className="space-y-2">
-            <p className="text-xs font-mono uppercase tracking-[0.25em] text-slate-400">
-              Strengths
-            </p>
-            <p className="text-sm font-semibold text-slate-50">
-              Kubernetes · IaC · Observability
-            </p>
-            <p className="text-xs text-slate-300 sm:text-sm">
-              Kubernetes, Terraform, Ansible, and Grafana to keep infra declarative,
-              observable, and easy to iterate on.
-            </p>
-          </div>
-          <div className="space-y-2">
-            <p className="text-xs font-mono uppercase tracking-[0.25em] text-slate-400">
-              Value
-            </p>
-            <p className="text-sm font-semibold text-slate-50">
-              Reliability with cost-awareness
-            </p>
-            <p className="text-xs text-slate-300 sm:text-sm">
-              Balance uptime, performance, and cloud spend through FinOps-driven
-              decisions and data-backed monitoring.
-            </p>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="space-y-3">
+              <div className="flex items-center gap-3">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-sky-500/50 bg-sky-500/10 text-sm font-semibold text-sky-300">
+                  1
+                </span>
+                <h3 className="text-base font-semibold text-slate-50">
+                  Understand Requirements
+                </h3>
+              </div>
+              <p className="text-sm leading-relaxed text-slate-300">
+                I start by analyzing workload requirements, scalability needs, and cost constraints to define clear infrastructure goals and architecture direction.
+              </p>
+            </div>
+            <div className="space-y-3">
+              <div className="flex items-center gap-3">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-emerald-500/50 bg-emerald-500/10 text-sm font-semibold text-emerald-300">
+                  2
+                </span>
+                <h3 className="text-base font-semibold text-slate-50">
+                  Design & Provision
+                </h3>
+              </div>
+              <p className="text-sm leading-relaxed text-slate-300">
+                I translate requirements into declarative infrastructure using Terraform & Ansible, ensuring repeatable, version-controlled deployments.
+              </p>
+            </div>
+            <div className="space-y-3">
+              <div className="flex items-center gap-3">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-amber-500/50 bg-amber-500/10 text-sm font-semibold text-amber-300">
+                  3
+                </span>
+                <h3 className="text-base font-semibold text-slate-50">
+                  Monitor & Optimize
+                </h3>
+              </div>
+              <p className="text-sm leading-relaxed text-slate-300">
+                Through Grafana dashboards, alerting, and FinOps analysis, I continuously monitor performance and optimize for reliability and cost.
+              </p>
+            </div>
+            <div className="space-y-3">
+              <div className="flex items-center gap-3">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-violet-500/50 bg-violet-500/10 text-sm font-semibold text-violet-300">
+                  4
+                </span>
+                <h3 className="text-base font-semibold text-slate-50">
+                  Iterate & Scale
+                </h3>
+              </div>
+              <p className="text-sm leading-relaxed text-slate-300">
+                I refine infrastructure based on metrics, user feedback, and changing requirements, ensuring systems scale efficiently and remain maintainable.
+              </p>
+            </div>
           </div>
         </section>
 
         {/* Professional Summary */}
-        <section
-          id="summary"
-          className="grid gap-8 rounded-2xl border border-slate-800 bg-slate-950/60 p-6 shadow-lg shadow-slate-950/40 sm:p-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
-        >
-          <div>
-            <div className="flex items-center gap-3">
-              <h2 className="text-lg font-semibold text-slate-50">
-                Professional Summary
-              </h2>
-              <span className="h-px flex-1 bg-gradient-to-r from-sky-500/60 to-transparent" />
-            </div>
-            <p className="mt-3 text-sm text-slate-300 sm:text-base">
-              Blockchain DevOps Engineer focused on building resilient,
-              observable, and cost-efficient infrastructure for high-throughput
-              blockchain workloads.
+        <section id="summary">
+          <div className="mb-8">
+            <p className="mb-2 text-sm font-mono uppercase tracking-[0.3em] text-slate-400">
+              About My Work
             </p>
+            <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
+              Professional Summary
+            </h2>
           </div>
-          <div className="grid gap-3 text-sm text-slate-200 sm:grid-cols-2">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+            <div>
+              <p className="text-base leading-relaxed text-slate-300 sm:text-lg">
+                Blockchain DevOps Engineer focused on designing and operating resilient,
+                observable, and cost-efficient infrastructure for high-throughput
+                blockchain workloads and production RPC systems.
+              </p>
+            </div>
+            <div className="grid gap-3 text-sm text-slate-200 sm:grid-cols-2">
             <ul className="space-y-2">
               <li className="flex gap-2">
                 <span className="mt-1 h-1.5 w-1.5 rounded-full bg-sky-400" />
@@ -201,162 +210,223 @@ export default function Home() {
             <ul className="space-y-2">
               <li className="flex gap-2">
                 <span className="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                <span>Monitoring, Grafana dashboards & alerting pipelines</span>
+                <span>Monitoring, Grafana dashboards & alerting pipelines aligned to SLOs</span>
               </li>
               <li className="flex gap-2">
                 <span className="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                <span>FinOps initiatives to optimize infra cost & usage</span>
+                <span>FinOps initiatives to optimize infra cost & usage with measurable savings</span>
               </li>
               <li className="flex gap-2">
                 <span className="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                <span>Multi-cloud deployments across GCP & DigitalOcean</span>
+                <span>Multi-cloud deployments (GCP, DigitalOcean, AWS, Azure & others)</span>
+              </li>
+              <li className="flex gap-2">
+                <span className="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                <span>Open-source tools and managed services to extend capabilities and optimize costs</span>
               </li>
             </ul>
+            </div>
           </div>
         </section>
 
         {/* Technical Stack */}
-        <section
-          id="stack"
-          className="rounded-2xl border border-slate-800 bg-slate-950/60 p-6 shadow-lg shadow-slate-950/40 sm:p-8"
-        >
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <div className="flex items-center gap-3">
-                <h2 className="text-lg font-semibold text-slate-50">
-                  Technical Stack
-                </h2>
-                <span className="h-px flex-1 bg-gradient-to-r from-emerald-500/60 to-transparent" />
-              </div>
-              <p className="mt-2 text-sm text-slate-300">
-                A focused toolset for high-availability blockchain and
-                multi-cloud infrastructure.
-              </p>
-            </div>
+        <section id="stack">
+          <div className="mb-8">
+            <p className="mb-2 text-sm font-mono uppercase tracking-[0.3em] text-slate-400">
+              What and How
+            </p>
+            <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
+              Skills & Tools
+            </h2>
+            <p className="mt-3 text-base text-slate-300">
+              A focused toolset for high-availability blockchain and
+              multi-cloud infrastructure.
+            </p>
           </div>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <TechCard
-              title="Cloud"
-              items={["GCP", "DigitalOcean", "Multi-cloud design"]}
+              title="Cloud Platforms"
+              items={["GCP", "DigitalOcean"]}
             />
             <TechCard
-              title="Containers"
-              items={["Docker", "Kubernetes", "Helm-based workflows"]}
+              title="Containerization & Orchestration"
+              items={["Docker", "Kubernetes (CronJobs, Services, LoadBalancers, monitoring stack)"]}
             />
             <TechCard
               title="Infrastructure as Code"
-              items={["Terraform", "Ansible", "Immutable infra patterns"]}
+              items={["Terraform", "Ansible"]}
             />
             <TechCard
-              title="Monitoring"
-              items={["Grafana", "Uptime monitoring", "Log/metric alerting"]}
+              title="CI/CD"
+              items={["Jenkins", "GitHub Actions", "Cloud Build"]}
             />
             <TechCard
-              title="Automation"
-              items={["CI/CD pipelines", "CronJobs", "Operational runbooks"]}
+              title="Monitoring & Observability"
+              items={["Grafana", "Prometheus", "Loki", "InfluxDB", "Log & metric-based alerting"]}
             />
             <TechCard
               title="Blockchain"
-              items={[
-                "RPC Nodes",
-                "Validators",
-                "Cross-chain services (Supranova.ai)",
-              ]}
+              items={["RPC nodes", "Validators", "Cross-chain infra"]}
             />
           </div>
         </section>
 
         {/* Professional Experience */}
-        <section
-          id={sections.experience}
-          className="rounded-2xl border border-slate-800 bg-slate-950/60 p-6 shadow-lg shadow-slate-950/40 sm:p-8"
-        >
-          <div className="flex items-center gap-3">
-            <h2 className="text-lg font-semibold text-slate-50">
+        <section id={sections.experience}>
+          <div className="mb-8">
+            <p className="mb-2 text-sm font-mono uppercase tracking-[0.3em] text-slate-400">
+              What I'm Proud Of
+            </p>
+            <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
               Professional Experience
             </h2>
-            <span className="h-px flex-1 bg-gradient-to-r from-sky-500/60 to-transparent" />
           </div>
-          <div className="mt-6 space-y-6">
+          <div className="space-y-6">
+            <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-5">
+              <p className="mb-2 text-xs font-mono uppercase tracking-[0.25em] text-slate-400">
+                Production Problems I Solved
+              </p>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-1 text-sm text-slate-300">
+                  <p className="font-semibold text-slate-100">
+                    Hardening Alerting for Multi-chain RPC Nodes
+                  </p>
+                  <p className="text-xs text-slate-400">
+                    Problem: Frequent false positives and inconsistent notifications from log-based alerts across multiple RPC full nodes (Ethereum, Arbitrum, etc.).
+                  </p>
+                  <p>
+                    Action: Standardized alert policies, tuned thresholds per chain, and added health/latency checks for RPC and validator nodes; dockerized supporting services and deployed them on Kubernetes with metrics and logs wired into Grafana and alerting.
+                  </p>
+                  <p className="text-xs text-emerald-400">
+                    Result: Reduced noisy alerts by ~30%, made on-call alerts actionable, and improved signal for real production incidents.
+                  </p>
+                </div>
+                <div className="space-y-1 text-sm text-slate-300">
+                  <p className="font-semibold text-slate-100">
+                    Making Infra Costs Visible in One Place
+                  </p>
+                  <p className="text-xs text-slate-400">
+                    Problem: Hard to see which RPC, validator, and backend workloads were driving overall cloud spend across providers.
+                  </p>
+                  <p>
+                    Action: Created a customized FinOps dashboard aggregating GCP and DigitalOcean costs by service, environment, and component so the entire infrastructure footprint could be viewed in a single place.
+                  </p>
+                  <p className="text-xs text-emerald-400">
+                    Result: Enabled data-driven right-sizing and helped achieve ~70% infra cost reduction while keeping reliability goals intact.
+                  </p>
+                </div>
+              </div>
+            </div>
             <ExperienceItem
               role="DevOps Engineer (Blockchain)"
               company="Supra"
-              timeframe="Present"
+              timeframe="Oct 2024 – Present"
               bullets={[
-                "Designed and managed Full Node & RPC infrastructure for production blockchain workloads.",
-                "Architected high-availability validator systems with redundancy and failover.",
-                "Built monitoring, dashboards, and alerting for node health, latency, and throughput.",
-                "Automated infrastructure provisioning with Terraform & Ansible.",
-                "Contributed to FinOps initiatives to control and optimize infrastructure spend.",
+                "Designed and operated 100+ validator nodes and 50+ RPC endpoints across multi-cloud (GCP, DigitalOcean), maintaining approximately 95–99% uptime with high-availability, load balancing, and failover.",
+                "Implemented Grafana-based monitoring and custom dashboards with log/metric-based alerting, reducing MTTR by 40%, cutting false positives by ~30%, and improving SLO/SLA visibility via dashboards and log pipeline.",
+                "Automated provisioning with Terraform and Ansible; streamlined CI/CD (Jenkins, GitHub Actions, Cloud Build).",
+                "Participated in production on-call; handled P1/P2 incidents, contributed to root cause analysis, and collaborated on remediation and cross-team deployments.",
+                "Own end-to-end DevOps operations for cross-chain services (Supranova.ai) as the sole DevOps engineer.",
+                "Deployed and managed Kubernetes workloads (CronJobs, internal apps, observability stack—Prometheus, Grafana, Loki, InfluxDB, RabbitMQ); configured LoadBalancer services and custom metrics exporters to support highly available, scalable RPC infrastructure.",
+                "Created custom FinOps dashboard to track whole infrastructure costs across multi-cloud.",
+                "Reduced infrastructure cost by 70% through right-sizing and FinOps optimization across GCP and DigitalOcean.",
               ]}
             />
             <ExperienceItem
-              role="Associate DevOps Engineer"
+              role="Associate DevOps Engineer (Blockchain)"
               company="Supra"
-              timeframe="Previous"
+              timeframe="Mar 2024 – Sep 2024"
               bullets={[
-                "Supported blockchain node deployments and environment provisioning.",
-                "Assisted with CI/CD pipelines and configuration management.",
-                "Contributed to improving observability and logging practices.",
-                "Helped document operational runbooks and on-call procedures.",
+                "Helped run end-to-end DevOps workflows for cross-chain services (Supranova.ai), focusing on deployment safety, observability, and reliability checks.",
+                "Deployed and maintained Full Node and RPC infrastructure in production across multi-cloud environments (GCP, DigitalOcean), including provisioning and scaling of environments.",
+                "Contributed to high-availability and load balancer configuration for RPC endpoints to improve fault tolerance and failover.",
+                "Built and maintained Grafana dashboards; helped implement alerting and observability practices for RPC and validator workloads.",
+                "Contributed to Terraform and Ansible automation; assisted with CI/CD (Jenkins, GitHub Actions).",
+                "Analysed GCP Security Command Center (SCC) findings for infrastructure code and workloads, identified vulnerabilities, and collaborated with engineers to remediate misconfigurations and harden production environments.",
               ]}
             />
           </div>
         </section>
 
         {/* Education */}
-        <section
-          id="education"
-          className="rounded-2xl border border-slate-800 bg-slate-950/60 p-6 shadow-lg shadow-slate-950/40 sm:p-8"
-        >
-          <div className="flex items-center gap-3">
-            <h2 className="text-lg font-semibold text-slate-50">Education</h2>
-            <span className="h-px flex-1 bg-gradient-to-r from-slate-500/60 to-transparent" />
-          </div>
-          <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950/40 p-4 sm:p-5">
-            <p className="text-sm font-semibold text-slate-100 sm:text-base">
-              Bachelor of Engineering – Robotics and Automation
+        <section id="education">
+          <div className="mb-6">
+            <p className="mb-2 text-sm font-mono uppercase tracking-[0.3em] text-slate-400">
+              Background
             </p>
-            <p className="mt-1 text-sm text-slate-300">
+            <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
+              Education
+            </h2>
+          </div>
+          <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="text-base font-semibold text-slate-100 sm:text-lg">
+                Bachelor of Engineering – Robotics and Automation
+              </p>
+              <p className="text-sm text-slate-400">Nov 2020 – May 2024</p>
+            </div>
+            <p className="mt-2 text-sm text-slate-300">
               United Institute of Technology
             </p>
           </div>
         </section>
 
-        {/* Contact */}
-        <section
-          id={sections.contact}
-          className="mb-8 rounded-2xl border border-slate-800 bg-slate-950/60 p-6 shadow-lg shadow-slate-950/40 sm:p-8"
-        >
-          <div className="flex items-center gap-3">
-            <h2 className="text-lg font-semibold text-slate-50">Contact</h2>
-            <span className="h-px flex-1 bg-gradient-to-r from-sky-500/60 to-transparent" />
+        {/* Resume / CV link */}
+        <section id={sections.cv} className="max-w-2xl">
+          <div className="mb-6">
+            <p className="mb-2 text-sm font-mono uppercase tracking-[0.3em] text-slate-400">
+              Full resume
+            </p>
+            <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
+              CV / Resume
+            </h2>
+            <p className="mt-3 text-base text-slate-300">
+              View or share my full CV in a single-column, print-friendly layout.
+            </p>
           </div>
-          <p className="mt-2 text-sm text-slate-300">
-            For opportunities, collaborations, or infrastructure discussions,
-            feel free to reach out.
-          </p>
-          <div className="mt-4 max-w-md space-y-3 text-sm text-slate-200">
+          <a
+            href="/cv"
+            className="inline-flex items-center justify-center rounded-full border border-slate-700 bg-slate-900/60 px-8 py-3 text-sm font-medium text-slate-100 transition hover:border-sky-500 hover:text-sky-300"
+          >
+            View full CV →
+          </a>
+        </section>
+
+        {/* Contact */}
+        <section id={sections.contact}>
+          <div className="mb-8">
+            <p className="mb-2 text-sm font-mono uppercase tracking-[0.3em] text-slate-400">
+              To Get In Touch
+            </p>
+            <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
+              Contact Me
+            </h2>
+            <p className="mt-3 text-base text-slate-300">
+              For opportunities, collaborations, or infrastructure discussions,
+              feel free to reach out.
+            </p>
+          </div>
+          <div className="space-y-4">
             <div>
-              <p className="text-xs uppercase tracking-wide text-slate-400">
+              <p className="mb-2 text-xs font-mono uppercase tracking-wide text-slate-400">
                 Email
               </p>
               <a
                 href="mailto:jayanth2k2@gmail.com"
-                className="text-sky-400 hover:text-sky-300"
+                className="text-base text-sky-400 transition hover:text-sky-300"
               >
                 jayanth2k2@gmail.com
               </a>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-wide text-slate-400">
+              <p className="mb-2 text-xs font-mono uppercase tracking-wide text-slate-400">
                 LinkedIn
               </p>
               <a
                 href="https://www.linkedin.com/"
                 target="_blank"
                 rel="noreferrer"
-                className="text-sky-400 hover:text-sky-300"
+                className="text-base text-sky-400 transition hover:text-sky-300"
               >
                 linkedin.com/in/jayanth-gb
               </a>
