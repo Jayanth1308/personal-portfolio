@@ -245,8 +245,8 @@ export async function GET() {
           }),
           new Paragraph({
             children: [
-              new TextRun({ text: "Cloud Platforms:", bold: true }),
-              new TextRun({ text: " GCP, DigitalOcean" }),
+              new TextRun({ text: "Cloud & Bare Metal Platforms:", bold: true }),
+              new TextRun({ text: " GCP, DigitalOcean, Latitude.sh (bare metal)" }),
             ],
             alignment: AlignmentType.LEFT,
             spacing: { after: 80 },

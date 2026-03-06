@@ -5,7 +5,7 @@ import { PrintCvButton } from "./PrintCvButton";
 export const metadata: Metadata = {
   title: "Resume | Jayanth G B | Blockchain DevOps Engineer",
   description:
-    "Resume of Jayanth G B – Blockchain DevOps Engineer. Work Experience at Supra. Skills: Kubernetes, Terraform, Ansible, GCP, DigitalOcean, RPC infrastructure, Grafana, CI/CD, FinOps.",
+    "Resume of Jayanth G B – Blockchain DevOps Engineer. Work Experience at Supra. Skills: Kubernetes, Terraform, Ansible, GCP, DigitalOcean, Latitude.sh bare-metal infrastructure, RPC infrastructure, Grafana, CI/CD, FinOps.",
   keywords: [
     "DevOps Engineer",
     "Blockchain",
@@ -116,7 +116,7 @@ export default function CVPage() {
               Professional Summary
             </h2>
             <p className="text-sm leading-relaxed text-slate-200 print:text-black">
-              DevOps / Site Reliability Engineer specializing in production-grade blockchain infrastructure, RPC endpoints, and validator systems across multi-cloud environments (GCP, DigitalOcean).
+              DevOps / Site Reliability Engineer specializing in production-grade blockchain infrastructure, RPC endpoints, and validator systems across multi-cloud and bare-metal environments (GCP, DigitalOcean, Latitude.sh).
               Experienced in operating 100+ validator nodes and 50+ RPC endpoints with approximately 95–99% uptime for production systems, backed by real-time observability, incident response, and on-call readiness.
               Focused on infrastructure automation, CI/CD pipelines, and Kubernetes-based deployments to keep services scalable, fault-tolerant, and easy to operate.
               Consistently optimizes cloud spend, achieving up to 70% infrastructure cost reduction through right-sizing, FinOps analysis, and effective use of managed services and open-source tooling.
@@ -151,7 +151,7 @@ export default function CVPage() {
                   </p>
                   <ul className="mt-2 list-inside list-disc space-y-1 text-sm text-slate-300 print:text-black">
                     <li>
-                      Designed and operated 100+ validator nodes and 50+ RPC endpoints across multi-cloud environments (GCP, DigitalOcean), maintaining approximately 95–99% uptime with high-availability, load balancing, and failover.
+                      Designed and operated 100+ validator nodes and 50+ RPC endpoints across multi-cloud and bare-metal environments (GCP, DigitalOcean, Latitude.sh), maintaining approximately 95–99% uptime with high-availability, load balancing, and failover.
                     </li>
                     <li>
                       Provisioned and managed cloud infrastructure across GCP and DigitalOcean (Compute Engine, Droplets, Cloud Run, App Platform); leveraged managed services and event-driven functions to optimize scalability and reduce operational overhead.
@@ -196,7 +196,7 @@ export default function CVPage() {
                       Helped run end-to-end DevOps workflows for cross-chain services (Supranova.ai), focusing on safe releases and reliable rollouts.
                     </li>
                     <li>
-                      Deployed and maintained Full Node and RPC infrastructure in production across multi-cloud environments (GCP, DigitalOcean), including environment provisioning and scaling.
+                      Deployed and maintained Full Node and RPC infrastructure in production across multi-cloud and bare-metal environments (GCP, DigitalOcean, Latitude.sh), including environment provisioning and scaling.
                     </li>
                     <li>
                       Contributed to high-availability and load balancer configuration for validator and RPC endpoints.
@@ -252,7 +252,7 @@ export default function CVPage() {
               <div className="mt-1 h-px w-full bg-slate-700 print:bg-slate-300" />
               <div className="mt-4 space-y-2 text-sm text-slate-300 print:text-black">
                 <p>
-                  <strong className="text-slate-200 print:text-black">Cloud Platforms:</strong> GCP, DigitalOcean
+                  <strong className="text-slate-200 print:text-black">Cloud & Bare Metal Platforms:</strong> GCP, DigitalOcean, Latitude.sh (bare metal)
                 </p>
                 <p>
                   <strong className="text-slate-200 print:text-black">Containerization & Orchestration:</strong> Docker, Kubernetes (CronJobs, Services, LoadBalancers, monitoring stack deployments)

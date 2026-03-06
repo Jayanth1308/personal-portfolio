@@ -208,7 +208,7 @@ export function CvDocument() {
         <Text style={styles.body}>Bachelor of Engineering, Robotics and Automation</Text>
 
         <Text style={styles.sectionTitle}>Technical Skills</Text>
-        <Text style={styles.body}><Text style={{ fontWeight: "bold" }}>Cloud Platforms:</Text> GCP, DigitalOcean</Text>
+        <Text style={styles.body}><Text style={{ fontWeight: "bold" }}>Cloud & Bare Metal Platforms:</Text> GCP, DigitalOcean, Latitude.sh (bare metal)</Text>
         <Text style={styles.body}><Text style={{ fontWeight: "bold" }}>Containerization & Orchestration:</Text> Docker, Kubernetes (CronJobs, Services, LoadBalancers, monitoring stack deployments)</Text>
         <Text style={styles.body}><Text style={{ fontWeight: "bold" }}>Infrastructure as Code:</Text> Terraform, Ansible</Text>
         <Text style={styles.body}><Text style={{ fontWeight: "bold" }}>CI/CD:</Text> Jenkins, GitHub Actions, Cloud Build</Text>

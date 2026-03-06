@@ -81,6 +81,9 @@ export default function Home() {
             <p className="text-base leading-relaxed text-slate-300 sm:text-lg">
               I design, deploy, and optimize high-availability Full Node and RPC infrastructure across multi-cloud environments, reducing operational overhead and improving reliability.
             </p>
+            <p className="text-sm text-slate-400">
+              Previously worked on blockchain infrastructure, RPC endpoints, validator systems, and multi-cloud deployments.
+            </p>
             <div className="mt-6 rounded-lg border border-slate-700/80 bg-slate-900/50 p-4">
               <p className="text-sm font-medium text-slate-200 sm:text-base">
                 Blockchain-focused DevOps / Site Reliability Engineer specializing in production-grade RPC and validator infrastructure across multi-cloud environments (GCP, DigitalOcean).
@@ -242,8 +245,8 @@ export default function Home() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <TechCard
-              title="Cloud Platforms"
-              items={["GCP", "DigitalOcean"]}
+              title="Cloud & Bare Metal Platforms"
+              items={["GCP", "DigitalOcean", "Latitude.sh (bare metal)"]}
             />
             <TechCard
               title="Containerization & Orchestration"
@@ -295,7 +298,7 @@ export default function Home() {
                     Action: Standardized alert policies, tuned thresholds per chain, and added health/latency checks for RPC and validator nodes; dockerized supporting services and deployed them on Kubernetes with metrics and logs wired into Grafana and alerting.
                   </p>
                   <p className="text-xs text-emerald-400">
-                    Result: Reduced noisy alerts by ~30%, made on-call alerts actionable, and improved signal for real production incidents.
+                    Result: Reduced noisy alerts by ~70%, made on-call alerts actionable, and improved signal for real production incidents.
                   </p>
                 </div>
                 <div className="space-y-1 text-sm text-slate-300">
@@ -319,7 +322,7 @@ export default function Home() {
               company="Supra"
               timeframe="Oct 2024 – Present"
               bullets={[
-                "Designed and operated 100+ validator nodes and 50+ RPC endpoints across multi-cloud (GCP, DigitalOcean), maintaining approximately 95–99% uptime with high-availability, load balancing, and failover.",
+                "Designed and operated 100+ validator nodes and 50+ RPC endpoints across multi-cloud and bare-metal platforms (GCP, DigitalOcean, Latitude.sh), maintaining approximately 95–99% uptime with high-availability, load balancing, and failover.",
                 "Implemented Grafana-based monitoring and custom dashboards with log/metric-based alerting, reducing MTTR by 40%, cutting false positives by ~30%, and improving SLO/SLA visibility via dashboards and log pipeline.",
                 "Automated provisioning with Terraform and Ansible; streamlined CI/CD (Jenkins, GitHub Actions, Cloud Build).",
                 "Participated in production on-call; handled P1/P2 incidents, contributed to root cause analysis, and collaborated on remediation and cross-team deployments.",
@@ -335,7 +338,7 @@ export default function Home() {
               timeframe="Mar 2024 – Sep 2024"
               bullets={[
                 "Helped run end-to-end DevOps workflows for cross-chain services (Supranova.ai), focusing on deployment safety, observability, and reliability checks.",
-                "Deployed and maintained Full Node and RPC infrastructure in production across multi-cloud environments (GCP, DigitalOcean), including provisioning and scaling of environments.",
+                "Deployed and maintained Full Node and RPC infrastructure in production across multi-cloud and bare-metal environments (GCP, DigitalOcean, Latitude.sh), including provisioning and scaling of environments.",
                 "Contributed to high-availability and load balancer configuration for RPC endpoints to improve fault tolerance and failover.",
                 "Built and maintained Grafana dashboards; helped implement alerting and observability practices for RPC and validator workloads.",
                 "Contributed to Terraform and Ansible automation; assisted with CI/CD (Jenkins, GitHub Actions).",
