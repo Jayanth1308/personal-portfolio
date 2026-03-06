@@ -344,7 +344,7 @@ export async function GET() {
   const buffer = await Packer.toBuffer(doc);
   const filename = "Jayanth-GB-Resume.docx";
 
-  return new NextResponse(buffer, {
+  return new NextResponse(buffer as any, {
     status: 200,
     headers: {
       "Content-Type":
