@@ -258,7 +258,7 @@ export default function CVPage() {
                   <strong className="text-slate-200 print:text-black">Containerization & Orchestration:</strong> Docker, Kubernetes (CronJobs, Services, LoadBalancers, monitoring stack deployments)
                 </p>
                 <p>
-                  <strong className="text-slate-200 print:text-black">Infrastructure as Code:</strong> Terraform, Ansible
+                  <strong className="text-slate-200 print:text-black">Infrastructure as Code & Scripting:</strong> Terraform, Ansible, Bash, Python
                 </p>
                 <p>
                   <strong className="text-slate-200 print:text-black">CI/CD:</strong> Jenkins, GitHub Actions, Cloud Build

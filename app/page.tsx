@@ -250,8 +250,8 @@ export default function Home() {
               items={["Docker", "Kubernetes (CronJobs, Services, LoadBalancers, monitoring stack)"]}
             />
             <TechCard
-              title="Infrastructure as Code"
-              items={["Terraform", "Ansible"]}
+              title="Infrastructure as Code & Scripting"
+              items={["Terraform", "Ansible", "Bash", "Python"]}
             />
             <TechCard
               title="CI/CD"

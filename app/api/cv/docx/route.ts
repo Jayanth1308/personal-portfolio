@@ -264,7 +264,7 @@ export async function GET() {
           new Paragraph({
             children: [
               new TextRun({ text: "Infrastructure as Code:", bold: true }),
-              new TextRun({ text: " Terraform, Ansible" }),
+              new TextRun({ text: " Terraform, Ansible, Bash, Python" }),
             ],
             alignment: AlignmentType.LEFT,
             spacing: { after: 80 },
