@@ -1,23 +1,47 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PrintCvButton } from "./PrintCvButton";
+import {
+  CV_CONTACT,
+  CV_JOB_TITLE,
+  CV_LOCATION_LINE,
+  CV_NAME,
+  CORE_COMPETENCIES,
+  DOWNLOAD_FILENAMES,
+  EDUCATION,
+  KEY_ACHIEVEMENTS,
+  PROFESSIONAL_SUMMARY,
+  TECHNICAL_SKILLS,
+  WORK_EXPERIENCE,
+} from "@/lib/cv-content";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export const metadata: Metadata = {
-  title: "Resume | Jayanth G B | Blockchain DevOps Engineer",
-  description:
-    "Resume of Jayanth G B – Blockchain DevOps Engineer. Work Experience at Supra. Skills: Kubernetes, Terraform, Ansible, GCP, DigitalOcean, Latitude.sh bare-metal infrastructure, RPC infrastructure, Grafana, CI/CD, FinOps.",
+  title: `Resume | ${CV_NAME} | ${CV_JOB_TITLE}`,
+  description: `Resume of ${CV_NAME} – ${CV_JOB_TITLE}. Kubernetes, Terraform, Ansible, Linux, GCP, AWS (familiar), Grafana, Prometheus, Git, YAML, CI/CD, SRE, FinOps, Supra.`,
   keywords: [
     "DevOps Engineer",
+    "SRE",
     "Blockchain",
     "Kubernetes",
     "Terraform",
     "Ansible",
+    "Linux",
+    "Ubuntu",
     "GCP",
+    "AWS",
     "DigitalOcean",
-    "RPC",
     "Grafana",
+    "Prometheus",
+    "InfluxDB",
+    "RabbitMQ",
+    "IAM",
+    "SSO",
+    "Git",
+    "YAML",
     "CI/CD",
-    "Jenkins",
     "FinOps",
     "Supra",
   ],
@@ -26,33 +50,37 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Jayanth G B",
-  jobTitle: "DevOps / Site Reliability Engineer (Blockchain Infrastructure)",
-  email: "jayanth2k2@gmail.com",
-  url: "https://jayanthgb.vercel.app",
-  sameAs: ["https://www.linkedin.com/in/jayanth-gb"],
-  worksFor: {
-    "@type": "Organization",
-    name: "Supra",
-  },
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "United Institute of Technology",
-  },
+  name: CV_NAME,
+  jobTitle: CV_JOB_TITLE,
+  email: CV_CONTACT.email,
+  url: CV_CONTACT.portfolio.url,
+  sameAs: [CV_CONTACT.linkedin.url],
+  worksFor: { "@type": "Organization", name: "Supra" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: EDUCATION.school },
   knowsAbout: [
     "Kubernetes",
     "Terraform",
     "Ansible",
+    "Linux",
     "Docker",
     "GCP",
-    "DigitalOcean",
+    "AWS",
     "Grafana",
-    "RPC",
-    "Blockchain",
+    "Prometheus",
+    "InfluxDB",
+    "RabbitMQ",
+    "IAM",
+    "Git",
+    "YAML",
     "CI/CD",
     "FinOps",
+    "SRE",
   ],
 };
+
+function SectionRule() {
+  return <div className="mt-1 h-px w-full bg-slate-700 print:bg-slate-300" />;
+}
 
 export default function CVPage() {
   return (
@@ -69,65 +97,93 @@ export default function CVPage() {
           >
             ← Back to portfolio
           </Link>
-          <PrintCvButton />
+          <PrintCvButton
+            pdfFilename={DOWNLOAD_FILENAMES.pdf}
+            docxFilename={DOWNLOAD_FILENAMES.docx}
+          />
         </div>
 
-        <main id="resume-content">
-          <header className="mb-10 text-center print:mb-8">
+        <main id="resume-content" className="single-column-resume">
+          {/* Name & contact */}
+          <header className="mb-8 text-center print:mb-6">
             <h1 className="text-3xl font-bold text-slate-50 sm:text-4xl print:text-2xl print:text-black">
-              Jayanth G B
+              {CV_NAME}
             </h1>
             <p className="mt-1 text-sm font-semibold text-slate-300 print:text-black">
-              DevOps / Site Reliability Engineer (Blockchain Infrastructure)
+              {CV_JOB_TITLE}
             </p>
             <p className="mt-1 text-xs text-slate-300 print:text-black">
-              Coimbatore, Tamil Nadu, India · +91-9952910324
+              {CV_LOCATION_LINE}
             </p>
             <p className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-slate-300 print:text-black">
               <a
-                href="https://www.linkedin.com/in/jayanth-gb"
+                href={CV_CONTACT.linkedin.url}
                 target="_blank"
                 rel="noreferrer"
                 className="text-sky-400 underline hover:text-sky-300 print:text-black print:no-underline"
               >
-                LinkedIn: linkedin.com/in/jayanth-gb
+                {CV_CONTACT.linkedin.label}
               </a>
               <span className="text-slate-500 print:text-black">|</span>
               <a
-                href="mailto:jayanth2k2@gmail.com"
+                href={`mailto:${CV_CONTACT.email}`}
                 className="text-sky-400 underline hover:text-sky-300 print:text-black print:no-underline"
               >
-                jayanth2k2@gmail.com
+                {CV_CONTACT.email}
               </a>
               <span className="text-slate-500 print:text-black">|</span>
               <a
-                href="https://jayanthgb.vercel.app/"
+                href={CV_CONTACT.portfolio.url}
                 target="_blank"
                 rel="noreferrer"
                 className="text-sky-400 underline hover:text-sky-300 print:text-black print:no-underline"
               >
-                Portfolio: jayanthgb.vercel.app
+                {CV_CONTACT.portfolio.label}
               </a>
             </p>
           </header>
 
-          <section aria-labelledby="summary-heading" className="mb-8 rounded-lg border border-slate-700 bg-slate-900/40 p-4 print:border-slate-300 print:bg-slate-100">
-            <h2 id="summary-heading" className="mb-2 text-base font-bold text-slate-50 print:text-black">
+          {/* Summary */}
+          <section
+            aria-labelledby="summary-heading"
+            className="mb-6 rounded-lg border border-slate-700 bg-slate-900/40 p-4 print:border-slate-300 print:bg-slate-100"
+          >
+            <h2
+              id="summary-heading"
+              className="mb-2 text-base font-bold text-slate-50 print:text-black"
+            >
               Professional Summary
             </h2>
             <p className="text-sm leading-relaxed text-slate-200 print:text-black">
-              DevOps / Site Reliability Engineer specializing in production-grade blockchain infrastructure, RPC endpoints, and validator systems across multi-cloud and bare-metal environments (GCP, DigitalOcean, Latitude.sh).
-              Experienced in operating 100+ validator nodes and 50+ RPC endpoints with approximately 95–99% uptime for production systems, backed by real-time observability, incident response, and on-call readiness.
-              Focused on infrastructure automation, CI/CD pipelines, and Kubernetes-based deployments to keep services scalable, fault-tolerant, and easy to operate.
-              Consistently optimizes cloud spend, achieving up to 70% infrastructure cost reduction through right-sizing, FinOps analysis, and effective use of managed services and open-source tooling.
+              {PROFESSIONAL_SUMMARY}
             </p>
             <p className="mt-3 text-xs text-slate-300 print:text-black">
               <span className="font-semibold">Core Competencies:</span>{" "}
-              High Availability Architecture · Site Reliability Engineering (SRE) · Infrastructure Automation · Observability · Incident Response · FinOps Optimization · Distributed Systems
+              {CORE_COMPETENCIES}
             </p>
           </section>
 
+          {/* Key Achievements */}
+          <section
+            aria-labelledby="achievements-heading"
+            className="mb-6 border-t border-slate-700 pt-6 print:border-slate-300 print:pt-4"
+          >
+            <h2
+              id="achievements-heading"
+              className="text-lg font-bold text-slate-50 print:text-black"
+            >
+              Key Achievements
+            </h2>
+            <SectionRule />
+            <ul className="mt-4 list-inside list-disc space-y-1.5 text-sm text-slate-300 print:text-black">
+              {KEY_ACHIEVEMENTS.map((item, i) => (
+                <li key={i}>{item}</li>
+              ))}
+            </ul>
+          </section>
+
           <div className="space-y-6 border-t border-slate-700 pt-6 print:border-slate-300 print:pt-4">
+            {/* Experience */}
             <section aria-labelledby="work-experience-heading">
               <h2
                 id="work-experience-heading"
@@ -135,113 +191,32 @@ export default function CVPage() {
               >
                 Work Experience
               </h2>
-              <div className="mt-1 h-px w-full bg-slate-700 print:bg-slate-300" />
+              <SectionRule />
               <div className="mt-4 space-y-5">
-                <article>
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <p className="font-bold text-slate-100 print:text-black">
-                      Supra
+                {WORK_EXPERIENCE.map((job, idx) => (
+                  <article key={`${job.company}-${job.dateRange}-${idx}`}>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <p className="font-bold text-slate-100 print:text-black">
+                        {job.company}
+                      </p>
+                      <p className="text-sm text-slate-400 print:text-black">
+                        {job.dateRange}
+                      </p>
+                    </div>
+                    <p className="mt-0.5 text-sm text-slate-300 print:text-black">
+                      {job.role}
                     </p>
-                    <p className="text-sm text-slate-400 print:text-black">
-                      October 2024 – Present
-                    </p>
-                  </div>
-                  <p className="mt-0.5 text-sm text-slate-300 print:text-black">
-                    DevOps Engineer (Blockchain)
-                  </p>
-                  <ul className="mt-2 list-inside list-disc space-y-1 text-sm text-slate-300 print:text-black">
-                    <li>
-                      Designed and operated 100+ validator nodes and 50+ RPC endpoints across multi-cloud and bare-metal environments (GCP, DigitalOcean, Latitude.sh), maintaining approximately 95–99% uptime with high-availability, load balancing, and failover.
-                    </li>
-                    <li>
-                      Provisioned and managed cloud infrastructure across GCP and DigitalOcean (Compute Engine, Droplets, Cloud Run, App Platform); leveraged managed services and event-driven functions to optimize scalability and reduce operational overhead.
-                    </li>
-                    <li>
-                      Implemented Grafana-based monitoring and custom dashboards with log/metric-based alerting, reducing MTTR by 40%, cutting false positives by ~30%, and maintaining SLO/SLA visibility via dashboards and log pipeline.
-                    </li>
-                    <li>
-                      Automated infrastructure provisioning and configuration management using Terraform and Ansible; streamlined CI/CD (Jenkins, GitHub Actions, Cloud Build) for faster and safer releases.
-                    </li>
-                    <li>
-                      Deployed and managed Kubernetes workloads including CronJobs, internal web applications, and observability stack components (Prometheus, Grafana, Loki, InfluxDB, RabbitMQ); configured Load Balancer services and custom metrics exporters to support highly available, scalable RPC infrastructure.
-                    </li>
-                    <li>
-                      Configured IAM and Single Sign-On (SSO) for centralized access control and security hardening.
-                    </li>
-                    <li>
-                      Participated in production on-call rotation for blockchain infrastructure; handled P1/P2 incidents, contributed to root cause analysis, and drove remediation and follow-up actions.
-                    </li>
-                    <li>
-                      Owned end-to-end DevOps workflows for cross-chain services (Supranova.ai), aligning deployments with SLOs and reliability goals while maintaining deployment efficiency.
-                    </li>
-                    <li>
-                      Built cost-tracking dashboards to monitor infrastructure usage and support 70% cost optimization initiatives.
-                    </li>
-                  </ul>
-                </article>
-                <article>
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <p className="font-bold text-slate-100 print:text-black">
-                      Supra
-                    </p>
-                    <p className="text-sm text-slate-400 print:text-black">
-                      March 2024 – September 2024
-                    </p>
-                  </div>
-                  <p className="mt-0.5 text-sm text-slate-300 print:text-black">
-                    Associate DevOps Engineer (Blockchain)
-                  </p>
-                  <ul className="mt-2 list-inside list-disc space-y-1 text-sm text-slate-300 print:text-black">
-                    <li>
-                      Helped run end-to-end DevOps workflows for cross-chain services (Supranova.ai), focusing on safe releases and reliable rollouts.
-                    </li>
-                    <li>
-                      Deployed and maintained Full Node and RPC infrastructure in production across multi-cloud and bare-metal environments (GCP, DigitalOcean, Latitude.sh), including environment provisioning and scaling.
-                    </li>
-                    <li>
-                      Contributed to high-availability and load balancer configuration for validator and RPC endpoints.
-                    </li>
-                    <li>
-                      Built and maintained Grafana dashboards for monitoring; helped implement log/metric alerting and observability practices.
-                    </li>
-                    <li>
-                      Contributed to infrastructure automation using Terraform and Ansible; assisted with CI/CD pipelines (Jenkins, GitHub Actions) and configuration management.
-                    </li>
-                    <li>
-                      Supported FinOps and cost-tracking initiatives; helped document runbooks and on-call procedures.
-                    </li>
-                    <li>
-                      Analysed GCP Security Command Center (SCC) findings for infrastructure code and workloads, identified vulnerabilities, and worked with the team to remediate misconfigurations for a more secure production environment.
-                    </li>
-                    <li>
-                      Partnered with blockchain and backend teams on release planning, deployments, and incident response.
-                    </li>
-                  </ul>
-                </article>
+                    <ul className="mt-2 list-inside list-disc space-y-1 text-sm text-slate-300 print:text-black">
+                      {job.bullets.map((bullet, i) => (
+                        <li key={i}>{bullet}</li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
               </div>
             </section>
 
-            <section aria-labelledby="education-heading">
-              <h2
-                id="education-heading"
-                className="text-lg font-bold text-slate-50 print:text-black"
-              >
-                Education
-              </h2>
-              <div className="mt-1 h-px w-full bg-slate-700 print:bg-slate-300" />
-              <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
-                <p className="font-bold text-slate-100 print:text-black">
-                  United Institute of Technology
-                </p>
-                <p className="text-sm text-slate-400 print:text-black">
-                  November 2020 – May 2024
-                </p>
-              </div>
-              <p className="mt-0.5 text-sm text-slate-300 print:text-black">
-                Bachelor of Engineering, Robotics and Automation
-              </p>
-            </section>
-
+            {/* Skills (before Education per guide) */}
             <section aria-labelledby="skills-heading">
               <h2
                 id="skills-heading"
@@ -249,64 +224,39 @@ export default function CVPage() {
               >
                 Technical Skills
               </h2>
-              <div className="mt-1 h-px w-full bg-slate-700 print:bg-slate-300" />
+              <SectionRule />
               <div className="mt-4 space-y-2 text-sm text-slate-300 print:text-black">
-                <p>
-                  <strong className="text-slate-200 print:text-black">Cloud & Bare Metal Platforms:</strong> GCP, DigitalOcean, Latitude.sh (bare metal)
-                </p>
-                <p>
-                  <strong className="text-slate-200 print:text-black">Containerization & Orchestration:</strong> Docker, Kubernetes (CronJobs, Services, LoadBalancers, monitoring stack deployments)
-                </p>
-                <p>
-                  <strong className="text-slate-200 print:text-black">Infrastructure as Code & Scripting:</strong> Terraform, Ansible, Bash, Python
-                </p>
-                <p>
-                  <strong className="text-slate-200 print:text-black">CI/CD:</strong> Jenkins, GitHub Actions, Cloud Build
-                </p>
-                <p>
-                  <strong className="text-slate-200 print:text-black">Monitoring & Observability:</strong> Grafana, Prometheus, Loki, InfluxDB, log-based & metric-based alerting
-                </p>
-                <p>
-                  <strong className="text-slate-200 print:text-black">Blockchain:</strong> RPC nodes, Validators, Cross-chain infra
-                </p>
+                {TECHNICAL_SKILLS.map((row) => (
+                  <p key={row.label}>
+                    <strong className="text-slate-200 print:text-black">
+                      {row.label}
+                    </strong>{" "}
+                    {row.value}
+                  </p>
+                ))}
               </div>
             </section>
 
-            <section aria-labelledby="contact-heading">
+            {/* Education last */}
+            <section aria-labelledby="education-heading">
               <h2
-                id="contact-heading"
+                id="education-heading"
                 className="text-lg font-bold text-slate-50 print:text-black"
               >
-                Contact Information
+                Education
               </h2>
-              <div className="mt-1 h-px w-full bg-slate-700 print:bg-slate-300" />
-              <div className="mt-4 space-y-1 text-sm text-slate-300 print:text-black">
-                <p>
-                  <strong className="text-slate-200 print:text-black">
-                    Email:
-                  </strong>{" "}
-                  jayanth2k2@gmail.com
+              <SectionRule />
+              <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
+                <p className="font-bold text-slate-100 print:text-black">
+                  {EDUCATION.school}
                 </p>
-                <p>
-                  <strong className="text-slate-200 print:text-black">
-                    LinkedIn:
-                  </strong>{" "}
-                  linkedin.com/in/jayanth-gb
-                </p>
-                <p>
-                  <strong className="text-slate-200 print:text-black">
-                    Portfolio:
-                  </strong>{" "}
-                  <a
-                    href="https://jayanthgb.vercel.app/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-sky-400 underline hover:text-sky-300 print:text-black print:no-underline"
-                  >
-                    jayanthgb.vercel.app
-                  </a>
+                <p className="text-sm text-slate-400 print:text-black">
+                  {EDUCATION.dateRange}
                 </p>
               </div>
+              <p className="mt-0.5 text-sm text-slate-300 print:text-black">
+                {EDUCATION.degree}
+              </p>
             </section>
           </div>
         </main>

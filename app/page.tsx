@@ -1,3 +1,5 @@
+import { KEY_ACHIEVEMENTS, PROFESSIONAL_SUMMARY } from "@/lib/cv-content";
+
 const sections = {
   experience: "experience",
   cv: "cv",
@@ -82,10 +84,8 @@ export default function Home() {
               I design, deploy, and optimize high-availability Full Node and RPC infrastructure across multi-cloud environments, reducing operational overhead and improving reliability.
             </p>
             <div className="mt-6 rounded-lg border border-slate-700/80 bg-slate-900/50 p-4">
-              <p className="text-sm font-medium text-slate-200 sm:text-base">
-                Blockchain-focused DevOps / Site Reliability Engineer specializing in production-grade RPC and validator infrastructure across multi-cloud environments (GCP, DigitalOcean).
-                Experienced in operating 100+ validator nodes and 50+ RPC endpoints with approximately 95–99% uptime, backed by real-time observability, incident response, and on-call readiness.
-                Consistently optimizes cloud spend, achieving up to 70% infrastructure cost reduction through right-sizing, FinOps analysis, and effective use of managed services.
+              <p className="text-sm font-medium leading-relaxed text-slate-200 sm:text-base">
+                {PROFESSIONAL_SUMMARY}
               </p>
             </div>
           </div>
@@ -201,7 +201,13 @@ export default function Home() {
               </li>
               <li className="flex gap-2">
                 <span className="mt-1 h-1.5 w-1.5 rounded-full bg-sky-400" />
-                <span>Terraform & Ansible automation for repeatable infra</span>
+                <span>
+                  Terraform, Ansible, YAML, and Git-backed automation for repeatable infra
+                </span>
+              </li>
+              <li className="flex gap-2">
+                <span className="mt-1 h-1.5 w-1.5 rounded-full bg-sky-400" />
+                <span>Linux (Ubuntu) servers and production on-call / incident response</span>
               </li>
             </ul>
             <ul className="space-y-2">
@@ -215,7 +221,9 @@ export default function Home() {
               </li>
               <li className="flex gap-2">
                 <span className="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                <span>Multi-cloud deployments (GCP, DigitalOcean, AWS, Azure & others)</span>
+                <span>
+                  Multi-cloud & bare metal (GCP, DigitalOcean, Latitude.sh; AWS familiar)
+                </span>
               </li>
               <li className="flex gap-2">
                 <span className="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-400" />
@@ -224,6 +232,26 @@ export default function Home() {
             </ul>
             </div>
           </div>
+        </section>
+
+        {/* Key achievements — mirrors /cv for ATS-style highlights */}
+        <section id="achievements">
+          <div className="mb-8">
+            <p className="mb-2 text-sm font-mono uppercase tracking-[0.3em] text-slate-400">
+              Impact
+            </p>
+            <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
+              Key Achievements
+            </h2>
+          </div>
+          <ul className="max-w-3xl space-y-2 rounded-xl border border-slate-800 bg-slate-950/40 p-6 text-sm text-slate-300 sm:text-base">
+            {KEY_ACHIEVEMENTS.map((item, i) => (
+              <li key={i} className="flex gap-3">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* Technical Stack */}
@@ -243,7 +271,16 @@ export default function Home() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <TechCard
               title="Cloud & Bare Metal Platforms"
-              items={["GCP", "DigitalOcean", "Latitude.sh (bare metal)"]}
+              items={[
+                "GCP",
+                "DigitalOcean",
+                "Latitude.sh (bare metal)",
+                "AWS (familiar)",
+              ]}
+            />
+            <TechCard
+              title="Operating Systems"
+              items={["Linux", "Ubuntu"]}
             />
             <TechCard
               title="Containerization & Orchestration"
@@ -251,19 +288,46 @@ export default function Home() {
             />
             <TechCard
               title="Infrastructure as Code & Scripting"
-              items={["Terraform", "Ansible", "Bash", "Python"]}
+              items={["Terraform", "Ansible", "Bash", "Python", "YAML"]}
             />
             <TechCard
-              title="CI/CD"
-              items={["Jenkins", "GitHub Actions", "Cloud Build"]}
+              title="CI/CD & Version Control"
+              items={["Jenkins", "GitHub Actions", "Cloud Build", "Git"]}
             />
             <TechCard
               title="Monitoring & Observability"
-              items={["Grafana", "Prometheus", "Loki", "InfluxDB", "Log & metric-based alerting"]}
+              items={[
+                "Grafana",
+                "Prometheus",
+                "Loki",
+                "InfluxDB",
+                "Log & metric-based alerting",
+              ]}
+            />
+            <TechCard
+              title="Messaging & integration"
+              items={["RabbitMQ"]}
+            />
+            <TechCard
+              title="Identity, Access & Security"
+              items={[
+                "IAM",
+                "SSO",
+                "GCP Security Command Center (SCC)",
+                "Security hardening",
+              ]}
             />
             <TechCard
               title="Blockchain"
               items={["RPC nodes", "Validators", "Cross-chain infra"]}
+            />
+            <TechCard
+              title="Collaboration & leadership"
+              items={[
+                "Incident leadership",
+                "Cross-functional collaboration",
+                "Communication under pressure",
+              ]}
             />
           </div>
         </section>
@@ -317,29 +381,30 @@ export default function Home() {
             <ExperienceItem
               role="DevOps Engineer (Blockchain)"
               company="Supra"
-              timeframe="Oct 2024 – Present"
+              timeframe="Oct 2025 – Present"
               bullets={[
                 "Designed and operated 100+ validator nodes and 50+ RPC endpoints across multi-cloud and bare-metal platforms (GCP, DigitalOcean, Latitude.sh), maintaining approximately 95–99% uptime with high-availability, load balancing, and failover.",
-                "Implemented Grafana-based monitoring and custom dashboards with log/metric-based alerting, reducing MTTR by 40%, cutting false positives by ~30%, and improving SLO/SLA visibility via dashboards and log pipeline.",
-                "Automated provisioning with Terraform and Ansible; streamlined CI/CD (Jenkins, GitHub Actions, Cloud Build).",
-                "Participated in production on-call; handled P1/P2 incidents, contributed to root cause analysis, and collaborated on remediation and cross-team deployments.",
-                "Own end-to-end DevOps operations for cross-chain services (Supranova.ai) as the sole DevOps engineer.",
-                "Deployed and managed Kubernetes workloads (CronJobs, internal apps, observability stack—Prometheus, Grafana, Loki, InfluxDB, RabbitMQ); configured LoadBalancer services and custom metrics exporters to support highly available, scalable RPC infrastructure.",
-                "Created custom FinOps dashboard to track whole infrastructure costs across multi-cloud.",
-                "Reduced infrastructure cost by 70% through right-sizing and FinOps optimization across GCP and DigitalOcean.",
+                "Provisioned Linux (Ubuntu) and cloud infrastructure across GCP and DigitalOcean; implemented Grafana- and Prometheus-based monitoring, reducing MTTR by 40%, cutting false positives by ~30%, and improving SLO/SLA visibility.",
+                "Standardized alert policies across multi-chain RPC nodes (Ethereum, Arbitrum), reducing noisy alerts by ~70% and improving on-call signal quality.",
+                "Automated infrastructure with Terraform, Ansible, and YAML-defined configuration; streamlined Git-centric CI/CD (Jenkins, GitHub Actions, Cloud Build).",
+                "Participated in production on-call and incident management; led cross-functional incident response on P1/P2 events with blockchain and backend teams.",
+                "Owned end-to-end DevOps for Supranova.ai cross-chain services as the sole DevOps engineer—releases, reliability, and production operations.",
+                "Deployed Kubernetes workloads (CronJobs, internal apps, observability stack—Prometheus, Grafana, Loki, InfluxDB, RabbitMQ); configured LoadBalancers and metrics exporters for scalable RPC infrastructure.",
+                "Built a unified FinOps dashboard aggregating GCP and DigitalOcean costs by service, environment, and component—enabling data-driven right-sizing and supporting ~70% infrastructure cost optimization.",
               ]}
             />
             <ExperienceItem
               role="Associate DevOps Engineer (Blockchain)"
               company="Supra"
-              timeframe="Mar 2024 – Sep 2024"
+              timeframe="Mar 2024 – Sep 2025"
               bullets={[
-                "Helped run end-to-end DevOps workflows for cross-chain services (Supranova.ai), focusing on deployment safety, observability, and reliability checks.",
-                "Deployed and maintained Full Node and RPC infrastructure in production across multi-cloud and bare-metal environments (GCP, DigitalOcean, Latitude.sh), including provisioning and scaling of environments.",
-                "Contributed to high-availability and load balancer configuration for RPC endpoints to improve fault tolerance and failover.",
-                "Built and maintained Grafana dashboards; helped implement alerting and observability practices for RPC and validator workloads.",
-                "Contributed to Terraform and Ansible automation; assisted with CI/CD (Jenkins, GitHub Actions).",
-                "Analysed GCP Security Command Center (SCC) findings for infrastructure code and workloads, identified vulnerabilities, and collaborated with engineers to remediate misconfigurations and harden production environments.",
+                "Supported Git-based releases and DevOps workflows for Supranova.ai with a focus on safe rollouts and observability.",
+                "Deployed and maintained Full Node and RPC infrastructure on Linux (Ubuntu) across GCP, DigitalOcean, and Latitude.sh.",
+                "Contributed to high-availability and load balancer configuration for validator and RPC endpoints.",
+                "Built Grafana dashboards; helped implement Prometheus- and log-based alerting for SRE-style observability.",
+                "Contributed to Terraform, Ansible, and YAML-driven automation; assisted with CI/CD (Jenkins, GitHub Actions).",
+                "Supported FinOps and cost-tracking; helped document runbooks and on-call procedures.",
+                "Analysed GCP SCC findings and partnered on remediation to harden production environments.",
               ]}
             />
           </div>
@@ -490,10 +555,10 @@ function ExperienceItem({
     </article>
   );
 }
-
 type ArchitectureNodeProps = {
   label: string;
   accent: "sky" | "violet" | "emerald" | "amber" | "rose";
 };
 
 // Architecture section removed
+
