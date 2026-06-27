@@ -1,0 +1,52 @@
+export type SkillFilter =
+  | "all"
+  | "cloud"
+  | "iac"
+  | "observability"
+  | "cicd"
+  | "blockchain";
+
+export type GridSkill = {
+  name: string;
+  filters: SkillFilter[];
+};
+
+export const SKILL_FILTERS: { id: SkillFilter; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "cloud", label: "Cloud" },
+  { id: "iac", label: "IaC" },
+  { id: "observability", label: "Observability" },
+  { id: "cicd", label: "CI-CD" },
+  { id: "blockchain", label: "Blockchain" },
+];
+
+export const GRID_SKILLS: GridSkill[] = [
+  { name: "GCP", filters: ["cloud"] },
+  { name: "DigitalOcean", filters: ["cloud"] },
+  { name: "Latitude.sh", filters: ["cloud"] },
+  { name: "AWS", filters: ["cloud"] },
+  { name: "Linux / Ubuntu", filters: ["cloud"] },
+  { name: "Docker", filters: ["cloud", "cicd"] },
+  { name: "Kubernetes", filters: ["cloud", "cicd"] },
+  { name: "Terraform", filters: ["iac"] },
+  { name: "Ansible", filters: ["iac"] },
+  { name: "Bash", filters: ["iac"] },
+  { name: "Python", filters: ["iac"] },
+  { name: "YAML", filters: ["iac"] },
+  { name: "Grafana", filters: ["observability"] },
+  { name: "Prometheus", filters: ["observability"] },
+  { name: "Alertmanager", filters: ["observability"] },
+  { name: "Loki", filters: ["observability"] },
+  { name: "InfluxDB", filters: ["observability"] },
+  { name: "Alerting", filters: ["observability"] },
+  { name: "Jenkins", filters: ["cicd"] },
+  { name: "GitHub Actions", filters: ["cicd"] },
+  { name: "Git", filters: ["cicd"] },
+  { name: "HashiCorp Vault", filters: ["iac", "cloud"] },
+  { name: "RPC Nodes", filters: ["blockchain"] },
+  { name: "Validators", filters: ["blockchain"] },
+  { name: "Ethereum / Arbitrum", filters: ["blockchain"] },
+  { name: "Cross-chain", filters: ["blockchain"] },
+  { name: "IAM / SSO", filters: ["cloud", "iac"] },
+  { name: "RabbitMQ", filters: ["cloud"] },
+];

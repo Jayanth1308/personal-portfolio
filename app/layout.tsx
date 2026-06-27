@@ -1,0 +1,48 @@
+import type { Metadata } from "next";
+import { Archivo, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import "./globals.css";
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+});
+
+const archivo = Archivo({
+  variable: "--font-archivo",
+  subsets: ["latin"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "Jayanth G B | DevOps / SRE Portfolio",
+  description:
+    "DevOps / SRE engineer — Kubernetes, multi-cloud, observability. 100+ nodes, 95–99% uptime, 40% MTTR reduction. Portfolio and resume.",
+  metadataBase: new URL("https://jayanthgb.vercel.app"),
+  creator: "Jayanth G B",
+};
+
+const themeInitScript = `(function(){try{var s=localStorage.getItem('portfolio-theme');var t=s||(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`;
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body
+        className={`${spaceGrotesk.variable} ${archivo.variable} ${jetbrainsMono.variable} antialiased bg-background text-foreground`}
+      >
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
+    </html>
+  );
+}
