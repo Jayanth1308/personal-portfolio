@@ -46,6 +46,13 @@ export const CV_CONTACT = {
     label: "Medium: @jayanth2k2",
     path: "medium.com/@jayanth2k2",
   },
+  /** 30-min intro call — Cal.com (https://cal.com/jayanth-au87kx) */
+  calendly: {
+    url: "https://cal.com/jayanth-au87kx/30min",
+    label: "Book a 30-min call",
+    path: "cal.com/jayanth-au87kx/30min",
+    duration: "30 min",
+  },
 } as const;
 
 /** Featured writing — shown on portfolio blog section. */

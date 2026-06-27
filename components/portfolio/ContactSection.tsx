@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useInView } from "react-intersection-observer";
-import { IconCopy, IconExternalLink } from "@/components/icons";
+import { IconCopy, IconCalendar, IconExternalLink } from "@/components/icons";
 import { AVAILABILITY_DETAIL, AVAILABILITY_TAG, CV_CONTACT } from "@/lib/cv-content";
 import AnimatedSection from "./AnimatedSection";
 import SectionHeader from "./SectionHeader";
@@ -33,6 +33,13 @@ const LINES = [
     action: "open" as const,
     url: CV_CONTACT.medium.url,
   },
+  { type: "cmd", content: "> contact --book-call" },
+  {
+    type: "value",
+    content: `${CV_CONTACT.calendly.path} (${CV_CONTACT.calendly.duration})`,
+    action: "open" as const,
+    url: CV_CONTACT.calendly.url,
+  },
 ];
 
 export default function ContactSection() {
@@ -60,6 +67,26 @@ export default function ContactSection() {
         title="Contact Me"
         description={`${AVAILABILITY_TAG} — ${AVAILABILITY_DETAIL}`}
       />
+
+      <a
+        href={CV_CONTACT.calendly.url}
+        target="_blank"
+        rel="noreferrer"
+        className="card-panel-hover mb-6 flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-card-border bg-card p-5 transition-colors duration-200 hover:border-accent-cyan focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan sm:p-6"
+      >
+        <div>
+          <p className="font-heading text-lg font-semibold text-heading">
+            {CV_CONTACT.calendly.label}
+          </p>
+          <p className="mt-1 text-sm text-muted">
+            Recruiters, hiring managers & freelance inquiries · IST (UTC+5:30)
+          </p>
+        </div>
+        <span className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-accent-cyan/30 bg-accent-cyan/10 px-4 py-2 font-mono text-xs text-accent-cyan sm:text-sm">
+          <IconCalendar className="h-4 w-4" />
+          Schedule
+        </span>
+      </a>
 
       <div
         ref={ref}

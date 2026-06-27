@@ -129,11 +129,6 @@ export default function CVPage() {
           </div>
         </div>
 
-        <p className="no-print print:hidden mb-6 rounded-lg border border-card-border bg-surface-panel px-4 py-3 text-sm text-muted shadow-sm">
-          This page shows the <strong className="text-heading">full resume</strong> aligned with the portfolio.
-          PDF and DOCX downloads use a <strong className="text-heading">one-page ATS version</strong> with broader DevOps/SRE framing for job applications.
-        </p>
-
         <main
           id="resume-content"
           className="single-column-resume rounded-xl border border-card-border bg-surface-panel p-6 shadow-sm sm:p-8 print:border-0 print:bg-transparent print:p-0 print:shadow-none"
