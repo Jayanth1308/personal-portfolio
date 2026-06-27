@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useInView } from "react-intersection-observer";
 import { IconCopy, IconExternalLink } from "@/components/icons";
-import { CV_CONTACT } from "@/lib/cv-content";
+import { AVAILABILITY_DETAIL, AVAILABILITY_TAG, CV_CONTACT } from "@/lib/cv-content";
 import AnimatedSection from "./AnimatedSection";
 import SectionHeader from "./SectionHeader";
 
@@ -25,6 +25,13 @@ const LINES = [
     content: CV_CONTACT.linkedin.path,
     action: "open" as const,
     url: CV_CONTACT.linkedin.url,
+  },
+  { type: "cmd", content: "> contact --blog" },
+  {
+    type: "value",
+    content: CV_CONTACT.medium.path,
+    action: "open" as const,
+    url: CV_CONTACT.medium.url,
   },
 ];
 
@@ -51,7 +58,7 @@ export default function ContactSection() {
       <SectionHeader
         label="To Get In Touch"
         title="Contact Me"
-        description="Open to DevOps / SRE opportunities — remote or hybrid. IST (UTC+5:30)."
+        description={`${AVAILABILITY_TAG} — ${AVAILABILITY_DETAIL}`}
       />
 
       <div

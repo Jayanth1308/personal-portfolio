@@ -20,8 +20,8 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "64px 72px",
-          background: "linear-gradient(135deg, #080d14 0%, #0c1219 45%, #0a1628 100%)",
-          color: "#f1f5f9",
+          background: "linear-gradient(135deg, #04060d 0%, #0a0f1a 45%, #0c1220 100%)",
+          color: "#eef6fc",
           fontFamily: "system-ui, sans-serif",
         }}
       >
@@ -32,7 +32,7 @@ export default function Image() {
             gap: 12,
             marginBottom: 28,
             fontSize: 18,
-            color: "#00b4d8",
+            color: "#00e5ff",
             letterSpacing: "0.2em",
             textTransform: "uppercase",
           }}
@@ -45,7 +45,7 @@ export default function Image() {
             fontWeight: 700,
             lineHeight: 1.05,
             marginBottom: 20,
-            background: "linear-gradient(90deg, #00b4d8, #00ff9d)",
+            background: "linear-gradient(90deg, #00e5ff, #00ffaa)",
             backgroundClip: "text",
             color: "transparent",
           }}
@@ -67,7 +67,7 @@ export default function Image() {
         <div
           style={{
             fontSize: 24,
-            color: "#94a3b8",
+            color: "#7a8fa8",
             maxWidth: 960,
             lineHeight: 1.4,
           }}
@@ -80,7 +80,7 @@ export default function Image() {
             gap: 16,
             marginTop: 40,
             fontSize: 20,
-            color: "#00ff9d",
+            color: "#00ffaa",
           }}
         >
           <span>jayanthgb.vercel.app</span>

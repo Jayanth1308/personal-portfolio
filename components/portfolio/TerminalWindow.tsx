@@ -19,7 +19,7 @@ export default function TerminalWindow({ title, text }: TerminalWindowProps) {
   }, [visibleCount, lines.length]);
 
   return (
-    <div className="mt-6 overflow-hidden rounded-md border border-card-border bg-[#0d1117]">
+    <div className="mt-6 overflow-hidden rounded-md border border-card-border bg-surface-terminal">
       <div className="flex items-center gap-2 border-b border-card-border px-4 py-2.5">
         <span className="h-3 w-3 rounded-full bg-red-500/80" />
         <span className="h-3 w-3 rounded-full bg-amber-400/80" />

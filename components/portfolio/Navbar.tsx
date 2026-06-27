@@ -14,6 +14,7 @@ const NAV_ITEMS = [
   { href: "#stack", label: "Skills" },
   { href: "#operations", label: "Operations" },
   { href: "#education", label: "Education" },
+  { href: "#blog", label: "Blog" },
   { href: "/cv", label: "CV" },
   { href: "#contact", label: "Contact" },
 ];
@@ -101,7 +102,7 @@ export default function Navbar() {
                 className="logo-spin-border absolute inset-0 rounded-full"
                 style={{
                   background:
-                    "conic-gradient(from 0deg, transparent 55%, #00b4d8 75%, #00ff9d 85%, transparent 95%)",
+                    "conic-gradient(from 0deg, transparent 55%, var(--accent-cyan) 75%, var(--accent-green) 85%, transparent 95%)",
                   padding: "1.5px",
                   WebkitMask:
                     "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
@@ -145,7 +146,7 @@ export default function Navbar() {
               );
             })}
             <motion.div
-              className="absolute bottom-0 h-0.5 rounded-full bg-dash-green shadow-[0_0_8px_#00ff9d]"
+              className="absolute bottom-0 h-0.5 rounded-full bg-dash-green shadow-[0_0_8px_var(--accent-green)]"
               animate={indicatorStyle}
               transition={{ type: "spring", stiffness: 400, damping: 30 }}
             />

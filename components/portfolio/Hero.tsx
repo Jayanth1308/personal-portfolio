@@ -6,6 +6,7 @@ import { IconArrowRight, IconExternalLink } from "@/components/icons";
 import {
   CV_CONTACT,
   CV_RESUME_TITLE,
+  AVAILABILITY_TAG,
   HERO_TAGLINE,
   LINKEDIN_HEADLINE,
 } from "@/lib/cv-content";
@@ -32,7 +33,7 @@ export default function Hero() {
             variants={fadeUp}
             className="mb-3 font-mono text-sm uppercase tracking-[0.3em] text-muted"
           >
-            DevOps / SRE · Open to opportunities
+            DevOps / SRE · {AVAILABILITY_TAG}
           </motion.p>
 
           <motion.h1
@@ -53,7 +54,7 @@ export default function Hero() {
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="font-heading mb-2 text-lg font-medium text-heading/90 sm:text-xl"
+            className="font-heading mb-2 text-lg font-medium text-heading/80 sm:text-xl"
           >
             {CV_RESUME_TITLE}
           </motion.p>
@@ -73,7 +74,7 @@ export default function Hero() {
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="mb-6 font-mono text-sm text-dash-green sm:text-base"
+            className="mb-6 font-mono text-sm text-dash-green-soft sm:text-base"
           >
             {HERO_TAGLINE}
           </motion.p>
@@ -116,7 +117,7 @@ export default function Hero() {
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="mt-8 hidden sm:block"
+            className="mt-8"
           >
             <HeroTerminal />
           </motion.div>

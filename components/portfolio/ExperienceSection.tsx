@@ -101,7 +101,7 @@ function WorkflowJob({
   const visibleSteps = expanded ? steps : steps.slice(0, VISIBLE_STEPS);
 
   return (
-    <div className="overflow-hidden rounded-lg border border-dash-border bg-surface-panel">
+    <div className="card-panel-hover overflow-hidden rounded-lg border border-dash-border bg-surface-panel transition-shadow duration-200">
       <button
         type="button"
         onClick={() => setOpen(!open)}
@@ -234,24 +234,38 @@ export default function ExperienceSection() {
             </div>
           </div>
 
-          <WorkflowJob
-            id="devops-engineer"
-            title="devops-engineer"
-            subtitle={`${devopsRole.role} · ${devopsRole.company} · ${devopsRole.dateRange}`}
-            status="in_progress"
-            duration="ongoing"
-            steps={devopsRole.bullets}
-            defaultOpen
-          />
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+          >
+            <WorkflowJob
+              id="devops-engineer"
+              title="devops-engineer"
+              subtitle={`${devopsRole.role} · ${devopsRole.company} · ${devopsRole.dateRange}`}
+              status="in_progress"
+              duration="ongoing"
+              steps={devopsRole.bullets}
+              defaultOpen
+            />
+          </motion.div>
 
-          <WorkflowJob
-            id="associate-devops"
-            title="associate-devops"
-            subtitle={`${associateRole.role} · ${associateRole.company} · ${associateRole.dateRange}`}
-            status="success"
-            duration="18m 4s"
-            steps={associateRole.bullets}
-          />
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.35, delay: 0.08, ease: "easeOut" }}
+          >
+            <WorkflowJob
+              id="associate-devops"
+              title="associate-devops"
+              subtitle={`${associateRole.role} · ${associateRole.company} · ${associateRole.dateRange}`}
+              status="success"
+              duration="18m 4s"
+              steps={associateRole.bullets}
+            />
+          </motion.div>
 
           <OpsRunbookStream />
         </div>

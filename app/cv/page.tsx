@@ -56,7 +56,7 @@ const jsonLd = {
   jobTitle: CV_JOB_TITLE,
   email: CV_CONTACT.email,
   url: CV_CONTACT.portfolio.url,
-  sameAs: [CV_CONTACT.linkedin.url],
+  sameAs: [CV_CONTACT.linkedin.url, CV_CONTACT.medium.url],
   worksFor: { "@type": "Organization", name: "Supra" },
   alumniOf: { "@type": "CollegeOrUniversity", name: EDUCATION.school },
   knowsAbout: [
@@ -172,6 +172,15 @@ export default function CVPage() {
                 className="cursor-pointer text-accent-cyan underline transition-colors duration-200 hover:text-accent-green print:text-black print:no-underline"
               >
                 {CV_CONTACT.portfolio.label}
+              </a>
+              <span className="text-card-border print:text-black">|</span>
+              <a
+                href={CV_CONTACT.medium.url}
+                target="_blank"
+                rel="noreferrer"
+                className="cursor-pointer text-accent-cyan underline transition-colors duration-200 hover:text-accent-green print:text-black print:no-underline"
+              >
+                {CV_CONTACT.medium.label}
               </a>
             </p>
           </header>

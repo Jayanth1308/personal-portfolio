@@ -14,6 +14,7 @@ import Hero from "@/components/portfolio/Hero";
 import SummarySection from "@/components/portfolio/SummarySection";
 import ExperienceSection from "@/components/portfolio/ExperienceSection";
 import EducationSection from "@/components/portfolio/EducationSection";
+import BlogSection from "@/components/portfolio/BlogSection";
 import CvSection from "@/components/portfolio/CvSection";
 import ContactSection from "@/components/portfolio/ContactSection";
 import RecruiterBar from "@/components/portfolio/RecruiterBar";
@@ -48,7 +49,7 @@ const jsonLd = {
   email: CV_CONTACT.email,
   telephone: CV_CONTACT.phone,
   url: CV_CONTACT.portfolio.url,
-  sameAs: [CV_CONTACT.linkedin.url],
+  sameAs: [CV_CONTACT.linkedin.url, CV_CONTACT.medium.url],
 };
 
 export default function Home() {
@@ -69,6 +70,7 @@ export default function Home() {
         <SkillGrid />
         <OpsOverview />
         <EducationSection />
+        <BlogSection />
         <CvSection />
         <ContactSection />
       </main>

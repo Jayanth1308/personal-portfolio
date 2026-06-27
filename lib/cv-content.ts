@@ -21,6 +21,13 @@ export const CV_PHONE = "+91-9952910324";
 export const LINKEDIN_HEADLINE =
   "DevOps / SRE · Kubernetes & Multi-cloud · 100+ nodes · 95–99% uptime · Grafana · Terraform · On-call";
 
+/** Hero badge + contact availability — full-time, contract, freelance. */
+export const AVAILABILITY_TAG =
+  "Open to full-time · contract · freelance";
+
+export const AVAILABILITY_DETAIL =
+  "DevOps / SRE roles — remote or hybrid · IST (UTC+5:30)";
+
 export const CV_CONTACT = {
   email: "jayanth2k2@gmail.com",
   phone: CV_PHONE,
@@ -34,6 +41,21 @@ export const CV_CONTACT = {
     label: "Portfolio: jayanthgb.vercel.app",
     host: "jayanthgb.vercel.app",
   },
+  medium: {
+    url: "https://medium.com/@jayanth2k2/my-devops-journey-from-robotics-to-running-production-kubernetes-workloads-956d98b08c30",
+    label: "Medium: @jayanth2k2",
+    path: "medium.com/@jayanth2k2",
+  },
+} as const;
+
+/** Featured writing — shown on portfolio blog section. */
+export const FEATURED_BLOG = {
+  title:
+    "My DevOps Journey: From Robotics to Running Production Kubernetes Workloads",
+  url: CV_CONTACT.medium.url,
+  platform: "Medium",
+  excerpt:
+    "How I moved from robotics into DevOps and SRE — learning Linux, Kubernetes, and what it takes to run production workloads at scale.",
 } as const;
 
 /** Short hero tagline — keep metrics consistent with KEY_ACHIEVEMENTS and OpsOverview. */
