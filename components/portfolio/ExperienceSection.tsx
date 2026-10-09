@@ -8,12 +8,7 @@ import {
 import { useState } from "react";
 import AnimatedSection from "./AnimatedSection";
 import SectionHeader from "./SectionHeader";
-import {
-  ArchIncidentCard,
-  CostVisibilityCard,
-  P1IncidentCard,
-} from "@/components/dashboard/IncidentCards";
-import OpsRunbookStream from "@/components/dashboard/OpsRunbookStream";
+import { OutcomeCard } from "@/components/dashboard/IncidentCards";
 import { WORK_EXPERIENCE } from "@/lib/cv-content";
 
 const VISIBLE_STEPS = 5;
@@ -80,7 +75,6 @@ type WorkflowJobProps = {
   title: string;
   subtitle: string;
   status: JobStatus;
-  duration: string;
   steps: string[];
   defaultOpen?: boolean;
 };
@@ -90,7 +84,6 @@ function WorkflowJob({
   title,
   subtitle,
   status,
-  duration,
   steps,
   defaultOpen = false,
 }: WorkflowJobProps) {
@@ -111,12 +104,13 @@ function WorkflowJob({
       >
         <StatusIcon status={status} />
         <div className="min-w-0 flex-1">
-          <p className="font-mono text-sm font-semibold text-heading">{title}</p>
-          <p className="font-mono text-[10px] text-muted sm:text-xs">{subtitle}</p>
+          <p className="font-heading text-sm font-semibold text-heading sm:text-base">
+            {title}
+          </p>
+          <p className="mt-0.5 font-mono text-[10px] text-muted sm:text-xs">
+            {subtitle}
+          </p>
         </div>
-        <span className="hidden font-mono text-[10px] text-muted sm:inline">
-          {duration}
-        </span>
         <span
           className={`font-mono text-xs text-muted transition-transform ${open ? "rotate-90" : ""}`}
           aria-hidden="true"
@@ -153,8 +147,8 @@ function WorkflowJob({
                 className="w-full cursor-pointer border-t border-dash-border px-4 py-2 font-mono text-[10px] text-dash-cyan transition-colors duration-200 hover-surface hover:text-dash-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent-cyan sm:text-xs"
               >
                 {expanded
-                  ? "▲ Show fewer steps"
-                  : `▼ Show ${steps.length - VISIBLE_STEPS} more steps`}
+                  ? "Show fewer"
+                  : `Show ${steps.length - VISIBLE_STEPS} more`}
               </button>
             )}
           </motion.div>
@@ -170,70 +164,38 @@ export default function ExperienceSection() {
   return (
     <AnimatedSection id="experience">
       <SectionHeader
-        label="What I&apos;m Proud Of"
+        label="Roles"
         title="Professional Experience"
       />
 
-      <div className="dashboard-panel overflow-hidden">
-        <div className="border-b border-dash-border px-4 py-4 sm:px-6">
-          <div className="flex flex-wrap items-center gap-2">
-            <StatusIcon status="in_progress" />
-            <span className="font-mono text-sm font-semibold text-heading">
-              career.yml
-            </span>
-            <span className="rounded border border-dash-border bg-surface-deep px-2 py-0.5 font-mono text-[10px] text-muted">
-              workflow run #47
-            </span>
-          </div>
-          <p className="mt-2 font-mono text-[10px] text-muted sm:text-xs">
-            Triggered via push to{" "}
-            <span className="text-dash-cyan">main</span>
-            {" · "}
-            <span className="text-dash-green">3 jobs</span>
-            {" · "}
-            1 in progress, 2 completed
+      <div className="space-y-8">
+        <div>
+          <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+            Selected outcomes
           </p>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              <OutcomeCard
+                label="Reliability"
+                title="Multi-chain RPC alerting"
+                result="About 70% less noisy on-call alerts across Ethereum and Arbitrum."
+                detail="Standardized alert policies, per-chain thresholds, and health checks so pages point at real incidents."
+              />
+              <OutcomeCard
+                label="Platform"
+                title="Smaller blast radius"
+                result="One service per deployment, so a failure stays in that workload."
+                detail="Moved off shared multi-container pods and centralized secrets. Rollbacks and scaling are per service."
+              />
+              <OutcomeCard
+                label="FinOps"
+                title="AI-assisted cost view"
+                result="GCP and DigitalOcean spend in one dashboard, with AI assistance on the cost data."
+                detail="Costs by service and environment, so right-sizing starts from one view instead of separate billing consoles."
+              />
+          </div>
         </div>
 
-        <div className="space-y-3 p-4 sm:p-6">
-          <div className="overflow-hidden rounded-lg border border-dash-border bg-surface-panel">
-            <div className="flex items-center gap-3 border-b border-dash-border px-4 py-3">
-              <StatusIcon status="success" />
-              <div className="min-w-0 flex-1">
-                <p className="font-mono text-sm font-semibold text-heading">
-                  production-incidents
-                </p>
-                <p className="font-mono text-[10px] text-muted sm:text-xs">
-                  matrix strategy · 3 incidents resolved
-                </p>
-              </div>
-              <span className="hidden font-mono text-[10px] text-muted sm:inline">
-                47m 12s
-              </span>
-            </div>
-
-            <div className="grid gap-4 p-4 md:grid-cols-2 lg:grid-cols-3">
-              <P1IncidentCard
-                title="Hardening Alerting for Multi-chain RPC Nodes"
-                problem="Frequent false positives and inconsistent notifications from log-based alerts across multiple RPC full nodes (Ethereum, Arbitrum, etc.)."
-                action="Standardized alert policies, tuned thresholds per chain, and added health/latency checks for RPC and validator nodes; dockerized supporting services and deployed them on Kubernetes with metrics and logs wired into Grafana and alerting."
-                result="Reduced noisy alerts by ~70%, made on-call alerts actionable, and improved signal for real production incidents."
-              />
-              <ArchIncidentCard
-                title="Reducing Blast Radius in Kubernetes Workloads"
-                problem="Multi-container pods bundled RPC, sidecars, and supporting services—one failing container could take down an entire node footprint and made rollbacks risky."
-                action="Led migration to dedicated single-service deployments, integrated HashiCorp Vault for centralized secrets, and standardized resource allocation per workload."
-                result="Improved fault isolation, enabled independent scaling and safer deploys, and strengthened per-service observability."
-              />
-              <CostVisibilityCard
-                title="Making Infra Costs Visible in One Place"
-                problem="Hard to see which RPC, validator, and backend workloads were driving overall cloud spend across providers."
-                action="Created a customized dashboard aggregating multi-cloud costs by service, environment, and component so the entire infrastructure footprint could be viewed in a single place."
-                result="Improved cost visibility across providers and enabled data-driven right-sizing while keeping reliability goals intact."
-              />
-            </div>
-          </div>
-
+        <div className="space-y-3">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -242,10 +204,9 @@ export default function ExperienceSection() {
           >
             <WorkflowJob
               id="devops-engineer"
-              title="devops-engineer"
-              subtitle={`${devopsRole.role} · ${devopsRole.company} · ${devopsRole.dateRange}`}
+              title={devopsRole.role}
+              subtitle={`${devopsRole.company} · ${devopsRole.dateRange}`}
               status="in_progress"
-              duration="ongoing"
               steps={devopsRole.bullets}
               defaultOpen
             />
@@ -259,15 +220,12 @@ export default function ExperienceSection() {
           >
             <WorkflowJob
               id="associate-devops"
-              title="associate-devops"
-              subtitle={`${associateRole.role} · ${associateRole.company} · ${associateRole.dateRange}`}
+              title={associateRole.role}
+              subtitle={`${associateRole.company} · ${associateRole.dateRange}`}
               status="success"
-              duration="18m 4s"
               steps={associateRole.bullets}
             />
           </motion.div>
-
-          <OpsRunbookStream />
         </div>
       </div>
     </AnimatedSection>

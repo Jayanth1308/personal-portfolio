@@ -17,7 +17,7 @@ export default function AnimatedSection({
   return (
     <motion.section
       id={id}
-      className={className}
+      className={`scroll-mt-28 ${className}`}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}

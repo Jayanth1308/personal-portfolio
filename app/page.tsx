@@ -13,6 +13,7 @@ import Navbar from "@/components/portfolio/Navbar";
 import Hero from "@/components/portfolio/Hero";
 import SummarySection from "@/components/portfolio/SummarySection";
 import ExperienceSection from "@/components/portfolio/ExperienceSection";
+import SystemsSection from "@/components/portfolio/SystemsSection";
 import EducationSection from "@/components/portfolio/EducationSection";
 import BlogSection from "@/components/portfolio/BlogSection";
 import CvSection from "@/components/portfolio/CvSection";
@@ -66,6 +67,7 @@ export default function Home() {
         <Hero />
         <ImpactSection />
         <ExperienceSection />
+        <SystemsSection />
         <SummarySection />
         <SkillGrid />
         <OpsOverview />

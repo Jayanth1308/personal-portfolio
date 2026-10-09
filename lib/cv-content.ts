@@ -71,7 +71,7 @@ export const HERO_TAGLINE =
 
 /** Portfolio summary blurb (Summary section). */
 export const PORTFOLIO_SUMMARY =
-  "Blockchain DevOps Engineer focused on designing and operating resilient, observable, and cost-efficient infrastructure for high-throughput blockchain workloads and production RPC systems.";
+  "Blockchain DevOps Engineer focused on resilient, observable, and cost-efficient infrastructure for high-throughput workloads — validator and RPC fleets, cross-chain services, and production automation.";
 
 export const SUMMARY_FOCUS_LEFT = [
   "Blockchain infrastructure: RPC endpoints & validator nodes",
@@ -81,8 +81,9 @@ export const SUMMARY_FOCUS_LEFT = [
 ] as const;
 
 export const SUMMARY_FOCUS_RIGHT = [
+  "AI-assisted triage for the bug bounty helpdesk",
   "Monitoring, Grafana dashboards & alerting pipelines aligned to SLOs",
-  "FinOps initiatives to improve cost visibility and right-sizing across multi-cloud environments",
+  "AI-assisted FinOps dashboard for cost visibility and right-sizing across clouds",
   "Multi-cloud & bare metal (GCP, DigitalOcean, Latitude.sh; AWS familiar)",
   "Open-source tools and managed services to extend capabilities and optimize costs",
 ] as const;
@@ -125,13 +126,15 @@ export const PROFESSIONAL_SUMMARY =
   "DevOps / SRE engineer specializing in production-grade blockchain infrastructure, RPC endpoints, and validator systems on Linux (Ubuntu) across multi-cloud and bare-metal environments (GCP, DigitalOcean, Latitude.sh; AWS familiar). " +
   "Operates 100+ validator nodes and 50+ RPC endpoints at 95–99% uptime with Grafana, Prometheus, and Alertmanager observability, production on-call, and cross-functional incident response with blockchain and backend teams. " +
   "Delivers high-availability platforms via Terraform, Ansible, Kubernetes, and Git-backed CI/CD (Jenkins, GitHub Actions, Cloud Build), with clear SLO/SLA visibility across multi-chain RPC workloads (Ethereum, Arbitrum). " +
-  "Drives FinOps outcomes through unified cost visibility, right-sizing, usage analysis, and managed services for Supranova.ai cross-chain services.";
+  "Added AI-assisted triage for the bug bounty helpdesk alongside the existing cross-chain and FinOps work. " +
+  "Drives FinOps outcomes through an AI-assisted multi-cloud cost dashboard, right-sizing, and usage analysis for Supranova.ai cross-chain services.";
 
 /** Tighter summary for one-page ATS exports — broader framing, blockchain as domain. */
 export const PROFESSIONAL_SUMMARY_RESUME =
   "DevOps / SRE engineer with production ownership of Kubernetes, Terraform, and multi-cloud infrastructure (GCP, DigitalOcean, bare metal; AWS familiar) at scale—100+ nodes, 50+ RPC endpoints, 95–99% uptime. " +
   "Strong observability practice (Grafana, Prometheus, Alertmanager), on-call incident leadership, and CI/CD automation (Jenkins, GitHub Actions). " +
-  "Background in high-throughput distributed systems and blockchain infrastructure (validators, multi-chain RPC); FinOps-focused with unified cost visibility across providers.";
+  "Also added AI-assisted triage for the bug bounty helpdesk. " +
+  "Background in high-throughput distributed systems and blockchain infrastructure (validators, multi-chain RPC); FinOps-focused, with an AI-assisted cost view across providers.";
 
 export const CORE_COMPETENCIES =
   "High Availability · SRE · On-call & incident management · Incident leadership · Cross-functional collaboration · Infrastructure automation · Observability · FinOps · Distributed systems · Linux (Ubuntu) · Kubernetes · HashiCorp Vault · Multi-chain RPC · Git · YAML";
@@ -145,7 +148,7 @@ export const KEY_ACHIEVEMENTS = [
   "40% MTTR reduction by standardizing Grafana alerting, dashboards, and log/metric pipelines across 50+ RPC endpoints.",
   "Reduced multi-chain RPC alert noise by ~70% (Ethereum, Arbitrum) through standardized policies, per-chain thresholds, and health/latency checks.",
   "Led Kubernetes workload decomposition and HashiCorp Vault integration—improved fault isolation, scaling, and per-service observability.",
-  "Built unified multi-cloud FinOps dashboards (GCP, DigitalOcean) enabling data-driven right-sizing and cost optimization.",
+  "Built an AI-assisted multi-cloud FinOps dashboard (GCP, DigitalOcean) for data-driven right-sizing and cost optimization.",
 ] as const;
 
 /** All 5 achievements on ATS resume — fills the page without padding fluff. */
@@ -174,7 +177,10 @@ export const WORK_EXPERIENCE: CvWorkExperience[] = [
       "Configured IAM and Single Sign-On (SSO) for centralized access control and security hardening.",
       "Participated in production on-call and incident management; handled P1/P2 incidents, led cross-functional incident response, drove root cause analysis, remediation, and follow-up actions.",
       "Owned end-to-end DevOps workflows for cross-chain services (Supranova.ai), aligning deployments with SLOs and reliability goals.",
-      "Built a unified FinOps dashboard aggregating GCP and DigitalOcean costs by service, environment, and component—enabling data-driven right-sizing and infrastructure cost optimization.",
+      "Stood up a single-node Move VM and EVM network through a fully automated Ansible and Jenkins pipeline, with Grafana monitoring included.",
+      "Hardened ephemeral GitHub Actions runners: updated images, fixed unexpected shutdowns during self-update, and added Prometheus, Grafana, and a canary rollout.",
+      "Added AI-assisted triage to the bug bounty helpdesk so incoming reports are summarized for review.",
+      "Built an AI-assisted FinOps dashboard aggregating GCP and DigitalOcean costs by service, environment, and component—enabling data-driven right-sizing and infrastructure cost optimization.",
     ],
   },
   {
@@ -207,7 +213,10 @@ export const WORK_EXPERIENCE_RESUME: CvWorkExperience[] = [
       "Automated infrastructure with Terraform, Ansible, and Git-backed CI/CD (Jenkins, GitHub Actions, Cloud Build); managed Kubernetes workloads and observability stack deployments.",
       "Led migration to single-service Kubernetes deployments with HashiCorp Vault—improved fault isolation, scaling, and per-service observability.",
       "Owned end-to-end DevOps for cross-chain services (Supranova.ai), aligning CI/CD releases with SLOs and production reliability goals.",
-      "Production on-call and incident leadership (P1/P2, RCA); built unified multi-cloud FinOps dashboard for data-driven right-sizing.",
+      "Automated a single-node Move VM and EVM network with Ansible, Jenkins, and Grafana monitoring.",
+      "Hardened ephemeral GitHub Actions runners with image updates, lifecycle fixes, Grafana observability, and canary rollouts.",
+      "Added AI-assisted triage to the bug bounty helpdesk so incoming reports are summarized for review.",
+      "Production on-call and incident leadership (P1/P2, RCA); built an AI-assisted multi-cloud FinOps dashboard for data-driven right-sizing.",
     ],
   },
   {
@@ -272,7 +281,7 @@ export const TECHNICAL_SKILLS: CvSkillLine[] = [
   {
     label: "Blockchain:",
     value:
-      "RPC nodes, Validators, Multi-chain (Ethereum, Arbitrum), Cross-chain infra (Supranova.ai)",
+      "RPC nodes, Validators, Move VM, EVM, Multi-chain (Ethereum, Arbitrum), Cross-chain infra (Supranova.ai), AI-assisted bug bounty triage",
   },
   {
     label: "Collaboration & leadership:",
@@ -306,7 +315,7 @@ export const TECHNICAL_SKILLS_RESUME: CvSkillLine[] = [
   {
     label: "Domain & Soft Skills:",
     value:
-      "RPC nodes, Validators, Multi-chain (Ethereum, Arbitrum), incident leadership, cross-functional collaboration",
+      "RPC nodes, Validators, Move VM, EVM, Multi-chain (Ethereum, Arbitrum), bug bounty triage, incident leadership",
   },
 ];
 

@@ -12,7 +12,7 @@ const PLATFORM_SCOPE = [
 ];
 
 const OBSERVABILITY = [
-  { tool: "Grafana", practice: "SLO dashboards & FinOps views" },
+  { tool: "Grafana", practice: "SLO dashboards & AI-assisted FinOps" },
   { tool: "Prometheus", practice: "metrics, exporters, alerting rules" },
   { tool: "Loki", practice: "centralized log search & correlation" },
   { tool: "Alertmanager", practice: "routing, silencing, on-call signal" },

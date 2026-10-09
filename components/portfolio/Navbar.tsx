@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { href: "#hero", label: "Home" },
   { href: "#achievements", label: "Impact" },
   { href: "#experience", label: "Experience" },
+  { href: "#systems", label: "Systems" },
   { href: "#summary", label: "Summary" },
   { href: "#stack", label: "Skills" },
   { href: "#operations", label: "Operations" },

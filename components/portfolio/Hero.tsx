@@ -91,6 +91,10 @@ export default function Hero() {
               View Experience
               <IconArrowRight className="h-4 w-4" />
             </a>
+            <a href="#systems" className="btn-secondary">
+              Selected systems
+              <IconArrowRight className="h-4 w-4" />
+            </a>
             <a
               href={CV_CONTACT.linkedin.url}
               target="_blank"

@@ -54,7 +54,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: "Terraform", level: "expert", tooltip: "Declarative multi-cloud infrastructure provisioning." },
       { name: "Ansible", level: "expert", tooltip: "Configuration management and repeatable server setup." },
       { name: "Bash", level: "proficient", tooltip: "Automation scripts for deployment and operational tasks." },
-      { name: "Python", level: "proficient", tooltip: "Scripting for automation, integrations, and tooling." },
+      { name: "Python", level: "proficient", tooltip: "Scripting for infrastructure automation and internal tooling." },
       { name: "YAML", level: "expert", tooltip: "Kubernetes manifests, CI/CD configs, and IaC definitions." },
     ],
   },
@@ -70,7 +70,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     title: "Monitoring & Observability",
     skills: [
-      { name: "Grafana", level: "expert", tooltip: "Custom dashboards, FinOps views, and SLO visibility." },
+      { name: "Grafana", level: "expert", tooltip: "Custom dashboards, AI-assisted FinOps views, and SLO visibility." },
       { name: "Prometheus", level: "expert", tooltip: "Metrics collection and alerting for RPC infrastructure." },
       { name: "Loki", level: "proficient", tooltip: "Log aggregation wired into Grafana alerting pipelines." },
       { name: "InfluxDB", level: "proficient", tooltip: "Time-series metrics for observability stack." },
@@ -98,6 +98,8 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: "RPC nodes", level: "expert", tooltip: "50+ RPC endpoints across Ethereum, Arbitrum, and more." },
       { name: "Validators", level: "expert", tooltip: "100+ validator nodes with HA, load balancing, and failover." },
       { name: "Cross-chain infra", level: "expert", tooltip: "End-to-end DevOps for Supranova.ai cross-chain services." },
+      { name: "Move VM and EVM", level: "proficient", tooltip: "Single-node network brought up with Ansible, Jenkins, and Grafana." },
+      { name: "Bug bounty triage", level: "proficient", tooltip: "AI-assisted triage for the bug bounty helpdesk." },
     ],
   },
   {
