@@ -42,7 +42,7 @@ export const CV_CONTACT = {
     host: "jayanthgb.vercel.app",
   },
   medium: {
-    url: "https://medium.com/@jayanth2k2/my-devops-journey-from-robotics-to-running-production-kubernetes-workloads-956d98b08c30",
+    url: "https://medium.com/@jayanth2k2",
     label: "Medium: @jayanth2k2",
     path: "medium.com/@jayanth2k2",
   },
@@ -55,15 +55,26 @@ export const CV_CONTACT = {
   },
 } as const;
 
-/** Featured writing — shown on portfolio blog section. */
-export const FEATURED_BLOG = {
-  title:
-    "My DevOps Journey: From Robotics to Running Production Kubernetes Workloads",
-  url: CV_CONTACT.medium.url,
-  platform: "Medium",
-  excerpt:
-    "How I moved from robotics into DevOps and SRE — learning Linux, Kubernetes, and what it takes to run production workloads at scale.",
-} as const;
+/** Writing shown on the portfolio. Newest first. */
+export const BLOG_POSTS = [
+  {
+    title: "5 DevOps Concepts I Wish Someone Had Explained to Me Like This",
+    url: "https://medium.com/@jayanth2k2/5-devops-concepts-i-wish-someone-had-explained-to-me-like-this-09a4af13965e",
+    platform: "Medium",
+    label: "Oct 2026",
+    excerpt:
+      "Five fundamentals explained with everyday analogies — for the point where a definition is clear and the system still isn’t.",
+  },
+  {
+    title:
+      "My DevOps Journey: From Robotics to Running Production Kubernetes Workloads",
+    url: "https://medium.com/@jayanth2k2/my-devops-journey-from-robotics-to-running-production-kubernetes-workloads-956d98b08c30",
+    platform: "Medium",
+    label: "Journey",
+    excerpt:
+      "How I moved from robotics into DevOps and SRE — learning Linux, Kubernetes, and what it takes to run production workloads at scale.",
+  },
+] as const;
 
 /** Short hero tagline — keep metrics consistent with KEY_ACHIEVEMENTS and OpsOverview. */
 export const HERO_TAGLINE =
