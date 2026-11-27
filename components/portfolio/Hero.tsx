@@ -5,10 +5,8 @@ import DownloadResumeButton from "@/components/portfolio/DownloadResumeButton";
 import { IconArrowRight, IconExternalLink } from "@/components/icons";
 import {
   CV_CONTACT,
-  CV_RESUME_TITLE,
-  AVAILABILITY_TAG,
-  HERO_TAGLINE,
-  LINKEDIN_HEADLINE,
+  HERO_LEAD,
+  HERO_SUPPORT,
 } from "@/lib/cv-content";
 import HeroStats from "@/components/dashboard/HeroStats";
 import HeroTerminal from "@/components/dashboard/HeroTerminal";
@@ -33,7 +31,7 @@ export default function Hero() {
             variants={fadeUp}
             className="mb-3 font-mono text-sm uppercase tracking-[0.3em] text-muted"
           >
-            DevOps / SRE · {AVAILABILITY_TAG}
+            DevOps / SRE · Open to work
           </motion.p>
 
           <motion.h1
@@ -41,12 +39,15 @@ export default function Hero() {
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="font-heading mb-3 text-4xl font-semibold tracking-tight text-heading sm:text-5xl lg:text-6xl"
+            className="font-heading mb-4 text-4xl font-semibold tracking-tight text-heading sm:text-5xl lg:text-6xl"
           >
             I&apos;m{" "}
             <span className="bg-gradient-to-r from-dash-cyan to-dash-green bg-clip-text text-transparent">
-              Jayanth G B
+              Jayanth
             </span>
+            . {HERO_LEAD.split("production")[0]}
+            <span className="text-dash-green-soft">production</span>
+            {HERO_LEAD.split("production")[1]}
           </motion.h1>
 
           <motion.p
@@ -54,29 +55,9 @@ export default function Hero() {
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="font-heading mb-2 text-lg font-medium text-heading/80 sm:text-xl"
+            className="mb-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
           >
-            {CV_RESUME_TITLE}
-          </motion.p>
-
-          <motion.p
-            custom={3}
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            className="mb-4 text-sm leading-relaxed text-muted sm:text-base"
-          >
-            {LINKEDIN_HEADLINE}
-          </motion.p>
-
-          <motion.p
-            custom={4}
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            className="mb-6 font-mono text-sm text-dash-green-soft sm:text-base"
-          >
-            {HERO_TAGLINE}
+            {HERO_SUPPORT}
           </motion.p>
 
           <motion.div
@@ -87,22 +68,18 @@ export default function Hero() {
             className="flex flex-wrap gap-3"
           >
             <DownloadResumeButton variant="primary" />
-            <a href="#experience" className="btn-secondary">
-              View Experience
-              <IconArrowRight className="h-4 w-4" />
-            </a>
-            <a href="#systems" className="btn-secondary">
-              Selected systems
-              <IconArrowRight className="h-4 w-4" />
-            </a>
             <a
-              href={CV_CONTACT.linkedin.url}
+              href={CV_CONTACT.calendly.url}
               target="_blank"
               rel="noreferrer"
               className="btn-secondary"
             >
-              LinkedIn
+              Book a call
               <IconExternalLink className="h-4 w-4" />
+            </a>
+            <a href="#experience" className="btn-secondary">
+              Experience
+              <IconArrowRight className="h-4 w-4" />
             </a>
           </motion.div>
 

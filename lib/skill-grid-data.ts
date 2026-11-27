@@ -51,6 +51,7 @@ export const GRID_SKILLS: GridSkill[] = [
   { name: "Cross-chain", filters: ["blockchain"] },
   { name: "SupraNova bridge", filters: ["blockchain"] },
   { name: "Bug bounty triage", filters: ["blockchain"] },
+  { name: "Cloud security scans", filters: ["cloud"] },
   { name: "IAM / SSO", filters: ["cloud", "iac"] },
   { name: "RabbitMQ", filters: ["cloud"] },
 ];

@@ -53,19 +53,14 @@ function StepRow({
       initial={reducedMotion ? false : { opacity: 0, x: -8 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.25, delay: reducedMotion ? 0 : index * 0.04 }}
-      className="flex items-start gap-3 border-t border-dash-border/60 px-4 py-2.5 first:border-t-0"
+      className="flex items-start gap-3 border-t border-dash-border/60 px-4 py-2.5 font-mono text-xs leading-relaxed text-heading/80 first:border-t-0 sm:text-sm"
     >
-      <svg
-        viewBox="0 0 16 16"
-        className="mt-0.5 h-4 w-4 shrink-0 text-dash-green"
-        aria-hidden="true"
-      >
-        <path
-          fill="currentColor"
-          d="M8 16A8 8 0 1 1 8 0a8 8 0 0 1 0 16Zm3.78-9.72a.75.75 0 0 0-1.06-1.06L6.75 9.19 5.28 7.72a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.06 0l4-4Z"
-        />
-      </svg>
-      <span className="text-xs leading-relaxed text-muted sm:text-sm">{label}</span>
+      <span className="text-dash-green" aria-hidden="true">
+        +
+      </span>
+      <span>
+        {label}
+      </span>
     </motion.li>
   );
 }
@@ -100,23 +95,27 @@ function WorkflowJob({
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-controls={`job-${id}`}
-        className="flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left transition-colors duration-200 hover-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent-cyan"
+        className="flex w-full cursor-pointer items-start gap-3 px-4 py-3 text-left transition-colors duration-200 hover-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent-cyan"
       >
-        <StatusIcon status={status} />
+        <span className="mt-1 font-mono text-dash-green" aria-hidden="true">
+          *
+        </span>
         <div className="min-w-0 flex-1">
-          <p className="font-heading text-sm font-semibold text-heading sm:text-base">
-            {title}
+          <p className="font-mono text-xs text-dash-cyan sm:text-sm">
+            {status === "in_progress" ? "head → main" : "prev"}
+            <span className="text-muted">
+              {" "}
+              · {status === "in_progress" ? "current" : "shipped"}
+            </span>
+          </p>
+          <p className="mt-1 font-heading text-sm font-semibold text-heading sm:text-base">
+            feat: {title}
           </p>
           <p className="mt-0.5 font-mono text-[10px] text-muted sm:text-xs">
             {subtitle}
           </p>
         </div>
-        <span
-          className={`font-mono text-xs text-muted transition-transform ${open ? "rotate-90" : ""}`}
-          aria-hidden="true"
-        >
-          ▸
-        </span>
+        <StatusIcon status={status} />
       </button>
 
       <AnimatePresence initial={false}>
@@ -164,8 +163,9 @@ export default function ExperienceSection() {
   return (
     <AnimatedSection id="experience">
       <SectionHeader
-        label="Roles"
-        title="Professional Experience"
+        label="git log"
+        title="From associate to owning production."
+        description="Two roles at Supra. Each line is work that shipped, written the way a commit describes a change."
       />
 
       <div className="space-y-8">
@@ -189,8 +189,8 @@ export default function ExperienceSection() {
               <OutcomeCard
                 label="FinOps"
                 title="AI-assisted cost view"
-                result="GCP and DigitalOcean spend in one dashboard, with AI assistance on the cost data."
-                detail="Costs by service and environment, so right-sizing starts from one view instead of separate billing consoles."
+                result="AI-assisted cost tracking for the whole infrastructure."
+                detail="Costs by service and environment, so right-sizing starts from one view instead of a billing console at a time."
               />
           </div>
         </div>

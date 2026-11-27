@@ -89,6 +89,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: "IAM", level: "expert", tooltip: "Centralized access control across cloud environments." },
       { name: "SSO", level: "proficient", tooltip: "Single Sign-On for secure team access." },
       { name: "GCP Security Command Center (SCC)", level: "proficient", tooltip: "Analysed SCC findings and partnered on remediation." },
+      { name: "Multi-cloud security scans", level: "proficient", tooltip: "Read-only cloud security scans, with each finding tracked until it is fixed." },
       { name: "Security hardening", level: "expert", tooltip: "Production environment hardening and access policies." },
     ],
   },

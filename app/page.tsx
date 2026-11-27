@@ -11,6 +11,7 @@ import OpsOverview from "@/components/dashboard/OpsOverview";
 import SkillGrid from "@/components/dashboard/SkillGrid";
 import Navbar from "@/components/portfolio/Navbar";
 import Hero from "@/components/portfolio/Hero";
+import NowSection from "@/components/portfolio/NowSection";
 import SummarySection from "@/components/portfolio/SummarySection";
 import ExperienceSection from "@/components/portfolio/ExperienceSection";
 import SystemsSection from "@/components/portfolio/SystemsSection";
@@ -65,6 +66,7 @@ export default function Home() {
 
       <main className="mx-auto flex max-w-6xl flex-col gap-24 px-4 pb-24 pt-28 sm:px-6 lg:px-8 lg:pb-28 lg:pt-32">
         <Hero />
+        <NowSection />
         <ImpactSection />
         <ExperienceSection />
         <SystemsSection />

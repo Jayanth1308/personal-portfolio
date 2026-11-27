@@ -3,25 +3,22 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import ThemeToggle from "@/components/ThemeToggle";
-import { IconClose, IconExternalLink, IconMenu } from "@/components/icons";
+import { IconClose, IconMenu } from "@/components/icons";
 import { CV_CONTACT } from "@/lib/cv-content";
 
 const NAV_ITEMS = [
-  { href: "#hero", label: "Home" },
-  { href: "#achievements", label: "Impact" },
-  { href: "#experience", label: "Experience" },
-  { href: "#systems", label: "Systems" },
-  { href: "#summary", label: "Summary" },
-  { href: "#stack", label: "Skills" },
-  { href: "#operations", label: "Operations" },
-  { href: "#education", label: "Education" },
-  { href: "#blog", label: "Blog" },
-  { href: "/cv", label: "CV" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#now", label: "Now" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#systems", label: "Systems" },
+  { href: "/#summary", label: "Practice" },
+  { href: "/#stack", label: "Skills" },
+  { href: "/#blog", label: "Writing" },
+  { href: "/#contact", label: "Contact" },
 ];
 
-function isHashLink(item: (typeof NAV_ITEMS)[number]) {
-  return item.href.startsWith("#");
+function hashOf(href: string) {
+  const index = href.indexOf("#");
+  return index >= 0 ? href.slice(index) : "";
 }
 
 export default function Navbar() {
@@ -39,8 +36,8 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = NAV_ITEMS.filter(isHashLink).map((item) =>
-      item.href.slice(1),
+    const sectionIds = NAV_ITEMS.map((item) => hashOf(item.href).slice(1)).filter(
+      Boolean,
     );
 
     const observer = new IntersectionObserver(
@@ -84,9 +81,8 @@ export default function Navbar() {
 
   const handleNavClick = (href: string) => {
     setMobileOpen(false);
-    if (href.startsWith("#")) {
-      setActiveHref(href);
-    }
+    const hash = hashOf(href);
+    if (hash) setActiveHref(hash);
   };
 
   return (
@@ -97,7 +93,7 @@ export default function Navbar() {
         }`}
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-5">
-          <a href="#hero" className="group flex cursor-pointer items-center gap-3">
+          <a href="/#hero" className="group flex cursor-pointer items-center gap-3">
             <div className="relative flex h-9 w-9 items-center justify-center">
               <div
                 className="logo-spin-border absolute inset-0 rounded-full"
@@ -127,14 +123,13 @@ export default function Navbar() {
 
           <nav ref={navRef} className="relative hidden gap-0.5 text-xs lg:flex">
             {NAV_ITEMS.map((item) => {
-              const isActive = isHashLink(item) && activeHref === item.href;
+              const isActive = hashOf(item.href) === activeHref;
               return (
                 <a
                   key={item.href}
                   href={item.href}
                   ref={(el) => {
-                    if (el && isHashLink(item))
-                      itemRefs.current.set(item.href, el);
+                    if (el) itemRefs.current.set(hashOf(item.href), el);
                   }}
                   className={`relative z-10 cursor-pointer rounded px-2.5 py-1.5 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan ${
                     isActive
@@ -156,13 +151,12 @@ export default function Navbar() {
           <div className="hidden items-center gap-2 lg:flex">
             <ThemeToggle />
             <a
-              href={CV_CONTACT.linkedin.url}
+              href={CV_CONTACT.calendly.url}
               target="_blank"
               rel="noreferrer"
-              aria-label="LinkedIn profile"
-              className="cursor-pointer rounded-lg border border-card-border p-2 text-muted transition-colors duration-200 hover:border-accent-cyan hover:text-accent-cyan focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan"
+              className="rounded-md bg-accent-cyan px-3 py-1.5 font-mono text-xs font-medium text-[var(--btn-primary-fg)] transition-colors duration-200 hover:bg-dash-cyan-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan"
             >
-              <IconExternalLink className="h-4 w-4" />
+              Book a call
             </a>
           </div>
 
@@ -202,7 +196,7 @@ export default function Navbar() {
             >
               <ul className="space-y-1">
                 {NAV_ITEMS.map((item) => {
-                  const isActive = isHashLink(item) && activeHref === item.href;
+                  const isActive = hashOf(item.href) === activeHref;
                   return (
                     <li key={item.href}>
                       <a
@@ -220,6 +214,15 @@ export default function Navbar() {
                   );
                 })}
               </ul>
+              <a
+                href={CV_CONTACT.calendly.url}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="mt-3 block rounded-md bg-accent-cyan px-3 py-2.5 text-center font-mono text-sm font-medium text-[var(--btn-primary-fg)]"
+              >
+                Book a call
+              </a>
             </motion.nav>
           </>
         )}
