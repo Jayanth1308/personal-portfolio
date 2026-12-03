@@ -15,7 +15,6 @@ import {
   CV_RESUME_TITLE,
   CORE_COMPETENCIES_RESUME,
   EDUCATION,
-  KEY_ACHIEVEMENTS_RESUME,
   PROFESSIONAL_SUMMARY_RESUME,
   TECHNICAL_SKILLS_RESUME,
   WORK_EXPERIENCE_RESUME,
@@ -89,13 +88,6 @@ const styles = StyleSheet.create({
     textAlign: "left",
     fontSize: 9.5,
   },
-  achievementBullet: {
-    marginLeft: 12,
-    marginBottom: 2,
-    lineHeight: 1.3,
-    fontSize: 9,
-    textAlign: "left",
-  },
   bullet: {
     marginLeft: 12,
     marginBottom: 2,
@@ -155,6 +147,10 @@ export function CvDocument() {
               {CV_CONTACT.email}
             </Link>
             <Text style={styles.linkSeparator}>|</Text>
+            <Link src={CV_CONTACT.github.url} style={styles.link}>
+              {CV_CONTACT.github.label}
+            </Link>
+            <Text style={styles.linkSeparator}>|</Text>
             <Link src={CV_CONTACT.portfolio.url} style={styles.link}>
               {CV_CONTACT.portfolio.label}
             </Link>
@@ -168,13 +164,6 @@ export function CvDocument() {
           <Text style={{ fontWeight: "bold" }}>Core Competencies: </Text>
           {CORE_COMPETENCIES_RESUME}
         </Text>
-
-        <Text style={styles.sectionTitle}>Key Achievements</Text>
-        {KEY_ACHIEVEMENTS_RESUME.map((item, i) => (
-          <Text key={i} style={styles.achievementBullet}>
-            • {item}
-          </Text>
-        ))}
 
         <Text style={styles.sectionTitle}>Work Experience</Text>
         {WORK_EXPERIENCE_RESUME.map((job, j) => (

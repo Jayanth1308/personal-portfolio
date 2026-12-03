@@ -5,14 +5,13 @@ import {
   CV_NAME,
   CV_RESUME_TITLE,
   LINKEDIN_HEADLINE,
+  YEARS_EXPERIENCE,
 } from "@/lib/cv-content";
-import ImpactSection from "@/components/portfolio/ImpactSection";
-import OpsOverview from "@/components/dashboard/OpsOverview";
 import SkillGrid from "@/components/dashboard/SkillGrid";
 import Navbar from "@/components/portfolio/Navbar";
 import Hero from "@/components/portfolio/Hero";
-import NowSection from "@/components/portfolio/NowSection";
-import SummarySection from "@/components/portfolio/SummarySection";
+import SkillMarquee from "@/components/portfolio/SkillMarquee";
+import ServicesSection from "@/components/portfolio/ServicesSection";
 import ExperienceSection from "@/components/portfolio/ExperienceSection";
 import SystemsSection from "@/components/portfolio/SystemsSection";
 import EducationSection from "@/components/portfolio/EducationSection";
@@ -23,7 +22,7 @@ import RecruiterBar from "@/components/portfolio/RecruiterBar";
 
 export const metadata: Metadata = {
   title: `${CV_NAME} | ${CV_RESUME_TITLE}`,
-  description: `${LINKEDIN_HEADLINE}. Production DevOps/SRE with blockchain infra background. Download resume or view experience.`,
+  description: `${CV_JOB_TITLE} with ${YEARS_EXPERIENCE} running production Kubernetes and multi-cloud infrastructure — 100+ nodes, 95–99% uptime, 40% lower MTTR. Case studies, resume, and contact.`,
   openGraph: {
     title: `${CV_NAME} | DevOps / SRE`,
     description: LINKEDIN_HEADLINE,
@@ -51,7 +50,7 @@ const jsonLd = {
   email: CV_CONTACT.email,
   telephone: CV_CONTACT.phone,
   url: CV_CONTACT.portfolio.url,
-  sameAs: [CV_CONTACT.linkedin.url, CV_CONTACT.medium.url],
+  sameAs: [CV_CONTACT.linkedin.url, CV_CONTACT.github.url, CV_CONTACT.medium.url],
 };
 
 export default function Home() {
@@ -66,15 +65,13 @@ export default function Home() {
 
       <main className="mx-auto flex max-w-6xl flex-col gap-24 px-4 pb-24 pt-28 sm:px-6 lg:px-8 lg:pb-28 lg:pt-32">
         <Hero />
-        <NowSection />
-        <ImpactSection />
-        <ExperienceSection />
+        <SkillMarquee />
         <SystemsSection />
-        <SummarySection />
+        <ExperienceSection />
+        <ServicesSection />
         <SkillGrid />
-        <OpsOverview />
-        <EducationSection />
         <BlogSection />
+        <EducationSection />
         <CvSection />
         <ContactSection />
       </main>

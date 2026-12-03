@@ -1,18 +1,22 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import { AnimatePresence, motion } from "framer-motion";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import CommandPalette from "@/components/portfolio/CommandPalette";
 import ThemeToggle from "@/components/ThemeToggle";
 import { IconClose, IconMenu } from "@/components/icons";
 import { CV_CONTACT } from "@/lib/cv-content";
 
 const NAV_ITEMS = [
-  { href: "/#now", label: "Now" },
+  { href: "/#systems", label: "Work" },
   { href: "/#experience", label: "Experience" },
-  { href: "/#systems", label: "Systems" },
-  { href: "/#summary", label: "Practice" },
+  { href: "/#services", label: "Hire me" },
   { href: "/#stack", label: "Skills" },
   { href: "/#blog", label: "Writing" },
+  { href: "/play", label: "Play" },
   { href: "/#contact", label: "Contact" },
 ];
 
@@ -21,10 +25,16 @@ function hashOf(href: string) {
   return index >= 0 ? href.slice(index) : "";
 }
 
+function itemKey(href: string) {
+  return hashOf(href) || href;
+}
+
 export default function Navbar() {
+  const pathname = usePathname();
   const [activeHref, setActiveHref] = useState("#hero");
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [indicatorStyle, setIndicatorStyle] = useState({ left: 0, width: 0 });
   const navRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<Map<string, HTMLAnchorElement>>(new Map());
 
@@ -67,17 +77,26 @@ export default function Navbar() {
     };
   }, [mobileOpen]);
 
-  const activeEl = itemRefs.current.get(activeHref);
-  const navRect = navRef.current?.getBoundingClientRect();
-  const activeRect = activeEl?.getBoundingClientRect();
+  const activeKey = pathname === "/play" ? "/play" : activeHref;
 
-  const indicatorStyle =
-    activeRect && navRect
-      ? {
-          left: activeRect.left - navRect.left,
-          width: activeRect.width,
-        }
-      : { left: 0, width: 0 };
+  // Measure the active link after layout (never during render) and on resize.
+  useEffect(() => {
+    function measure() {
+      const navRect = navRef.current?.getBoundingClientRect();
+      const activeRect = itemRefs.current.get(activeKey)?.getBoundingClientRect();
+      setIndicatorStyle(
+        navRect && activeRect
+          ? { left: activeRect.left - navRect.left, width: activeRect.width }
+          : { left: 0, width: 0 },
+      );
+    }
+    const frame = window.requestAnimationFrame(measure);
+    window.addEventListener("resize", measure);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("resize", measure);
+    };
+  }, [activeKey]);
 
   const handleNavClick = (href: string) => {
     setMobileOpen(false);
@@ -87,13 +106,14 @@ export default function Navbar() {
 
   return (
     <>
+      <CommandPalette />
       <header
         className={`fixed left-4 right-4 top-4 z-50 font-mono transition-all duration-300 lg:left-6 lg:right-6 lg:top-5 ${
           scrolled ? "glass-nav" : "border border-transparent bg-background/60 backdrop-blur-md"
         }`}
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-5">
-          <a href="/#hero" className="group flex cursor-pointer items-center gap-3">
+          <Link href="/#hero" className="group flex cursor-pointer items-center gap-3">
             <div className="relative flex h-9 w-9 items-center justify-center">
               <div
                 className="logo-spin-border absolute inset-0 rounded-full"
@@ -119,22 +139,21 @@ export default function Navbar() {
                 Jayanth G B
               </span>
             </div>
-          </a>
+          </Link>
 
           <nav ref={navRef} className="relative hidden gap-0.5 text-xs lg:flex">
             {NAV_ITEMS.map((item) => {
-              const isActive = hashOf(item.href) === activeHref;
+              const key = itemKey(item.href);
+              const isActive = key === activeKey;
               return (
                 <a
                   key={item.href}
                   href={item.href}
                   ref={(el) => {
-                    if (el) itemRefs.current.set(hashOf(item.href), el);
+                    if (el) itemRefs.current.set(key, el);
                   }}
-                  className={`relative z-10 cursor-pointer rounded px-2.5 py-1.5 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan ${
-                    isActive
-                      ? "text-dash-green"
-                      : "text-muted hover:text-dash-cyan"
+                  className={`nav-link relative z-10 cursor-pointer rounded px-2.5 py-1.5 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan ${
+                    isActive ? "is-active" : ""
                   }`}
                 >
                   {item.label}
@@ -152,6 +171,7 @@ export default function Navbar() {
             <ThemeToggle />
             <a
               href={CV_CONTACT.calendly.url}
+              onClick={() => track("book_call")}
               target="_blank"
               rel="noreferrer"
               className="rounded-md bg-accent-cyan px-3 py-1.5 font-mono text-xs font-medium text-[var(--btn-primary-fg)] transition-colors duration-200 hover:bg-dash-cyan-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan"
@@ -196,16 +216,14 @@ export default function Navbar() {
             >
               <ul className="space-y-1">
                 {NAV_ITEMS.map((item) => {
-                  const isActive = hashOf(item.href) === activeHref;
+                  const isActive = itemKey(item.href) === activeKey;
                   return (
                     <li key={item.href}>
                       <a
                         href={item.href}
                         onClick={() => handleNavClick(item.href)}
-                        className={`block cursor-pointer rounded-lg px-3 py-2.5 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan ${
-                          isActive
-                            ? "bg-accent-cyan/10 text-dash-green"
-                            : "text-muted hover-surface hover:text-heading"
+                        className={`nav-link block cursor-pointer rounded-lg px-3 py-2.5 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan ${
+                          isActive ? "is-active bg-accent-cyan/10" : "hover-surface"
                         }`}
                       >
                         {item.label}
@@ -218,7 +236,10 @@ export default function Navbar() {
                 href={CV_CONTACT.calendly.url}
                 target="_blank"
                 rel="noreferrer"
-                onClick={() => setMobileOpen(false)}
+                onClick={() => {
+                  track("book_call");
+                  setMobileOpen(false);
+                }}
                 className="mt-3 block rounded-md bg-accent-cyan px-3 py-2.5 text-center font-mono text-sm font-medium text-[var(--btn-primary-fg)]"
               >
                 Book a call

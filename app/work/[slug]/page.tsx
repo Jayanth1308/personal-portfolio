@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${study.title} — Jayanth G B`,
     description: study.summary,
+    alternates: { canonical: `/work/${study.slug}` },
   };
 }
 
@@ -148,6 +149,28 @@ export default async function CaseStudyPage({ params }: PageProps) {
             ))}
           </ul>
         </section>
+
+        {study.example ? (
+          <a
+            href={study.example.url}
+            target="_blank"
+            rel="noreferrer"
+            className="dashboard-panel card-panel-hover mt-10 flex items-center justify-between gap-4 p-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan"
+          >
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-dash-cyan">
+                Public example on GitHub
+              </p>
+              <p className="mt-1 font-heading text-base font-semibold text-heading">
+                {study.example.name}
+              </p>
+              <p className="mt-1 text-sm text-muted">
+                The same pattern as a small, runnable repo. The production code stays private.
+              </p>
+            </div>
+            <span className="font-mono text-xs text-dash-cyan">Open →</span>
+          </a>
+        ) : null}
 
         <nav className="mt-12 grid gap-3 border-t border-card-border pt-6 sm:grid-cols-2">
           {previous ? (

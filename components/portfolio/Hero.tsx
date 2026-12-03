@@ -1,14 +1,17 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import { motion } from "framer-motion";
 import DownloadResumeButton from "@/components/portfolio/DownloadResumeButton";
 import { IconArrowRight, IconExternalLink } from "@/components/icons";
 import {
+  AVAILABILITY_TAG,
   CV_CONTACT,
+  CV_LOCATION,
   HERO_LEAD,
+  YEARS_EXPERIENCE,
   HERO_SUPPORT,
 } from "@/lib/cv-content";
-import HeroStats from "@/components/dashboard/HeroStats";
 import HeroTerminal from "@/components/dashboard/HeroTerminal";
 
 const fadeUp = {
@@ -22,8 +25,8 @@ const fadeUp = {
 
 export default function Hero() {
   return (
-    <section id="hero" className="relative">
-      <div className="max-w-3xl">
+    <section id="hero" className="relative grid items-start gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+      <div>
           <motion.p
             custom={0}
             initial="hidden"
@@ -31,7 +34,7 @@ export default function Hero() {
             variants={fadeUp}
             className="mb-3 font-mono text-sm uppercase tracking-[0.3em] text-muted"
           >
-            DevOps / SRE · Open to work
+            DevOps / SRE · {YEARS_EXPERIENCE} · Open to work
           </motion.p>
 
           <motion.h1
@@ -55,9 +58,20 @@ export default function Hero() {
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="mb-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
+            className="mb-3 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
           >
             {HERO_SUPPORT}
+          </motion.p>
+
+          <motion.p
+            custom={3}
+            initial="hidden"
+            animate="visible"
+            variants={fadeUp}
+            className="mb-6 flex flex-col gap-1 font-mono text-xs text-muted"
+          >
+            <span>{CV_LOCATION} · Remote or hybrid · IST</span>
+            <span>{AVAILABILITY_TAG}</span>
           </motion.p>
 
           <motion.div
@@ -70,6 +84,7 @@ export default function Hero() {
             <DownloadResumeButton variant="primary" />
             <a
               href={CV_CONTACT.calendly.url}
+              onClick={() => track("book_call")}
               target="_blank"
               rel="noreferrer"
               className="btn-secondary"
@@ -77,32 +92,34 @@ export default function Hero() {
               Book a call
               <IconExternalLink className="h-4 w-4" />
             </a>
-            <a href="#experience" className="btn-secondary">
-              Experience
-              <IconArrowRight className="h-4 w-4" />
-            </a>
           </motion.div>
 
-          <motion.div
+          <motion.p
             custom={6}
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="mt-8"
+            className="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs"
           >
-            <HeroStats />
-          </motion.div>
+            <a href="#systems" className="term-link inline-flex items-center gap-1">
+              See the work <IconArrowRight className="h-3.5 w-3.5" />
+            </a>
+            <a href="#services" className="term-link inline-flex items-center gap-1">
+              Hire me for a project <IconArrowRight className="h-3.5 w-3.5" />
+            </a>
+          </motion.p>
 
-          <motion.div
-            custom={7}
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            className="mt-8"
-          >
-            <HeroTerminal />
-          </motion.div>
       </div>
+
+      <motion.div
+        custom={7}
+        initial="hidden"
+        animate="visible"
+        variants={fadeUp}
+        className="lg:pt-8"
+      >
+        <HeroTerminal />
+      </motion.div>
     </section>
   );
 }

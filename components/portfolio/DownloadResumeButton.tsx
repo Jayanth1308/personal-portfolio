@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import { useState } from "react";
 import { IconDownload } from "@/components/icons";
 import { DOWNLOAD_FILENAMES } from "@/lib/cv-content";
@@ -21,6 +22,7 @@ export default function DownloadResumeButton({
 
   async function handleDownload() {
     setBusy(true);
+    track("resume_download", { format: "pdf", label });
     try {
       const res = await fetch("/api/cv/pdf", { cache: "no-store" });
       if (!res.ok) throw new Error(`Download failed (${res.status})`);

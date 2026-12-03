@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useInView } from "react-intersection-observer";
@@ -25,6 +26,13 @@ const LINES = [
     content: CV_CONTACT.linkedin.path,
     action: "open" as const,
     url: CV_CONTACT.linkedin.url,
+  },
+  { type: "cmd", content: "> contact --github" },
+  {
+    type: "value",
+    content: CV_CONTACT.github.path,
+    action: "open" as const,
+    url: CV_CONTACT.github.url,
   },
   { type: "cmd", content: "> contact --blog" },
   {
@@ -70,6 +78,7 @@ export default function ContactSection() {
 
       <a
         href={CV_CONTACT.calendly.url}
+              onClick={() => track("book_call")}
         target="_blank"
         rel="noreferrer"
         className="card-panel-hover mb-6 flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-card-border bg-card p-5 transition-colors duration-200 hover:border-accent-cyan focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan sm:p-6"

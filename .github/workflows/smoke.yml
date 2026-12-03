@@ -1,0 +1,32 @@
+name: Production smoke check
+
+# Synthetic uptime check for the live site. A failed run emails the repo owner.
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE: https://jayanthgb.vercel.app
+    steps:
+      - name: Pages respond
+        run: |
+          for path in / /cv /play /work/rpc-alerting /sitemap.xml; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$SITE$path")
+            echo "$code $path"
+            test "$code" = "200"
+          done
+      - name: Resume downloads are real files
+        run: |
+          curl -sf --max-time 30 -D pdf.h -o resume.pdf "$SITE/api/cv/pdf"
+          grep -qi '^content-type: application/pdf' pdf.h
+          head -c 4 resume.pdf | grep -q '%PDF'
+          curl -sf --max-time 30 -D docx.h -o resume.docx "$SITE/api/cv/docx"
+          grep -qi 'wordprocessingml' docx.h

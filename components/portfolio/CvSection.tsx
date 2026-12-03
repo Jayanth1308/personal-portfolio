@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import { IconArrowRight, IconFileText } from "@/components/icons";
 import { DOWNLOAD_FILENAMES } from "@/lib/cv-content";
 import AnimatedSection from "./AnimatedSection";
@@ -42,6 +43,7 @@ export default function CvSection() {
           <a
             key={option.label}
             href={option.href}
+            onClick={() => track("resume_open", { option: option.action })}
             {...("download" in option && option.download
               ? { download: option.download }
               : {})}

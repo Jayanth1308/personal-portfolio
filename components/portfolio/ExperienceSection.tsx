@@ -8,7 +8,6 @@ import {
 import { useState } from "react";
 import AnimatedSection from "./AnimatedSection";
 import SectionHeader from "./SectionHeader";
-import { OutcomeCard } from "@/components/dashboard/IncidentCards";
 import { WORK_EXPERIENCE } from "@/lib/cv-content";
 
 const VISIBLE_STEPS = 5;
@@ -55,9 +54,7 @@ function StepRow({
       transition={{ duration: 0.25, delay: reducedMotion ? 0 : index * 0.04 }}
       className="flex items-start gap-3 border-t border-dash-border/60 px-4 py-2.5 font-mono text-xs leading-relaxed text-heading/80 first:border-t-0 sm:text-sm"
     >
-      <span className="text-dash-green" aria-hidden="true">
-        +
-      </span>
+      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-dash-cyan/80" aria-hidden="true" />
       <span>
         {label}
       </span>
@@ -97,19 +94,12 @@ function WorkflowJob({
         aria-controls={`job-${id}`}
         className="flex w-full cursor-pointer items-start gap-3 px-4 py-3 text-left transition-colors duration-200 hover-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent-cyan"
       >
-        <span className="mt-1 font-mono text-dash-green" aria-hidden="true">
-          *
-        </span>
         <div className="min-w-0 flex-1">
-          <p className="font-mono text-xs text-dash-cyan sm:text-sm">
-            {status === "in_progress" ? "head → main" : "prev"}
-            <span className="text-muted">
-              {" "}
-              · {status === "in_progress" ? "current" : "shipped"}
-            </span>
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-dash-cyan sm:text-sm">
+            {status === "in_progress" ? "Current role" : "Previous role"}
           </p>
           <p className="mt-1 font-heading text-sm font-semibold text-heading sm:text-base">
-            feat: {title}
+            {title}
           </p>
           <p className="mt-0.5 font-mono text-[10px] text-muted sm:text-xs">
             {subtitle}
@@ -163,38 +153,12 @@ export default function ExperienceSection() {
   return (
     <AnimatedSection id="experience">
       <SectionHeader
-        label="git log"
+        label="Roles"
         title="From associate to owning production."
-        description="Two roles at Supra. Each line is work that shipped, written the way a commit describes a change."
+        description="Two roles at Supra since Mar 2024. Most recent and highest-impact work first."
       />
 
-      <div className="space-y-8">
-        <div>
-          <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-            Selected outcomes
-          </p>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              <OutcomeCard
-                label="Reliability"
-                title="Multi-chain RPC alerting"
-                result="About 70% less noisy on-call alerts across Ethereum and Arbitrum."
-                detail="Standardized alert policies, per-chain thresholds, and health checks so pages point at real incidents."
-              />
-              <OutcomeCard
-                label="Platform"
-                title="Smaller blast radius"
-                result="One service per deployment, so a failure stays in that workload."
-                detail="Moved off shared multi-container pods and centralized secrets. Rollbacks and scaling are per service."
-              />
-              <OutcomeCard
-                label="FinOps"
-                title="AI-assisted cost view"
-                result="AI-assisted cost tracking for the whole infrastructure."
-                detail="Costs by service and environment, so right-sizing starts from one view instead of a billing console at a time."
-              />
-          </div>
-        </div>
-
+      <div>
         <div className="space-y-3">
           <motion.div
             initial={{ opacity: 0, y: 16 }}

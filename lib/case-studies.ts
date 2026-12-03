@@ -9,12 +9,15 @@ export type CaseStudy = {
   approach: string[];
   outcomes: string[];
   lessons: string[];
+  /** A small public example of the same pattern. Not the production code, which stays private. */
+  example?: { name: string; url: string };
 };
 
 /** Public case studies. Production proof first, then the rest of the work. */
 export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "rpc-alerting",
+    example: { name: "alert-policies", url: "https://github.com/Jayanth1308/alert-policies" },
     status: "In production",
     title: "Multi-chain RPC alerting",
     summary:
@@ -44,6 +47,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "finops",
+    example: { name: "infra-cost", url: "https://github.com/Jayanth1308/infra-cost" },
     status: "Shipped",
     title: "AI-assisted FinOps",
     summary:
@@ -51,8 +55,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     tags: ["Infrastructure", "Cost", "FinOps"],
     metrics: [
       { label: "Scope", value: "Whole infra" },
-      { label: "Split", value: "Service" },
-      { label: "Assist", value: "On the cost data" },
+      { label: "Breakdown", value: "Service · env" },
+      { label: "Used for", value: "Right-sizing" },
     ],
     problem:
       "Spend for the infrastructure lived in separate billing consoles. Right-sizing started with a spreadsheet, and the service that was growing was hard to see.",
@@ -72,6 +76,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "security-hardening",
+    example: { name: "service-baseline", url: "https://github.com/Jayanth1308/service-baseline" },
     status: "In production",
     title: "Security hardening",
     summary:
@@ -80,7 +85,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     metrics: [
       { label: "Access", value: "IAM + SSO" },
       { label: "Secrets", value: "Vault" },
-      { label: "Findings", value: "GCP SCC" },
+      { label: "Pods", value: "1 service each" },
     ],
     problem:
       "Production access and secrets were spread across shared workloads and cloud consoles. Security Command Center was raising findings that needed an owner, not another unread list.",
@@ -101,6 +106,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "ephemeral-runners",
+    example: { name: "runner-canary", url: "https://github.com/Jayanth1308/runner-canary" },
     status: "Shipped",
     title: "Ephemeral CI runners",
     summary:
@@ -129,7 +135,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "reverse-bridge",
-    status: "Live",
+    status: "In production",
     title: "SupraNova reverse bridge",
     summary:
       "Off-chain components for the reverse bridge, now live between Supra and Ethereum.",
@@ -155,7 +161,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "move-evm",
-    status: "Automated",
+    status: "Shipped",
     title: "Move VM and EVM network",
     summary:
       "A single-node Move VM and EVM network brought up by Ansible and Jenkins, with Grafana from the start.",
@@ -206,9 +212,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
   },
   {
-    slug: "security-command-center",
-    status: "Built",
-    title: "Security Command Center",
+    slug: "security-findings",
+    example: { name: "security-findings", url: "https://github.com/Jayanth1308/security-findings" },
+    status: "Shipped",
+    title: "Cloud security findings tracker",
     summary:
       "A read-only dashboard for cloud security findings. Each issue stays open until it is fixed, and the scan never changes the account.",
     tags: ["Read-only", "Daily", "Findings"],

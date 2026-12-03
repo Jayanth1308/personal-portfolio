@@ -18,25 +18,16 @@ import {
   CORE_COMPETENCIES_RESUME,
   DOWNLOAD_FILENAMES,
   EDUCATION,
-  KEY_ACHIEVEMENTS_RESUME,
   PROFESSIONAL_SUMMARY_RESUME,
   TECHNICAL_SKILLS_RESUME,
   WORK_EXPERIENCE_RESUME,
 } from "@/lib/cv-content";
 
-export const dynamic = "force-dynamic";
-export const fetchCache = "force-no-store";
-export const revalidate = 0;
+/** Built once per deployment: content only changes when lib/cv-content.ts is redeployed. */
+export const dynamic = "force-static";
 
 /** 0.75" page margins (1080 twips) — slightly more line width vs 1", helps skills/education fit cleanly */
 const PAGE_MARGIN_TWIPS = 1080;
-
-const NO_CACHE = {
-  "Cache-Control":
-    "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0",
-  Pragma: "no-cache",
-  Expires: "0",
-} as const;
 
 export async function GET() {
   const headerChildren: Paragraph[] = [
@@ -81,6 +72,16 @@ export async function GET() {
         new ExternalHyperlink({
           children: [
             new TextRun({
+              text: CV_CONTACT.github.label,
+              style: "Hyperlink",
+            }),
+          ],
+          link: CV_CONTACT.github.url,
+        }),
+        new TextRun({ text: "  |  " }),
+        new ExternalHyperlink({
+          children: [
+            new TextRun({
               text: CV_CONTACT.portfolio.label,
               style: "Hyperlink",
             }),
@@ -113,23 +114,6 @@ export async function GET() {
       alignment: AlignmentType.LEFT,
       spacing: { after: 240 },
     }),
-  ];
-
-  const achievementChildren: Paragraph[] = [
-    new Paragraph({
-      text: "Key Achievements",
-      heading: HeadingLevel.HEADING_1,
-      alignment: AlignmentType.LEFT,
-      spacing: { before: 280, after: 140 },
-    }),
-    ...KEY_ACHIEVEMENTS_RESUME.map(
-      (line, i) =>
-        new Paragraph({
-          text: line,
-          bullet: { level: 0 },
-          spacing: { after: i === KEY_ACHIEVEMENTS_RESUME.length - 1 ? 200 : 60 },
-        }),
-    ),
   ];
 
   const workChildren: Paragraph[] = [
@@ -230,7 +214,6 @@ export async function GET() {
         children: [
           ...headerChildren,
           ...summaryChildren,
-          ...achievementChildren,
           ...workChildren,
           ...skillsChildren,
           ...educationChildren,
@@ -249,7 +232,6 @@ export async function GET() {
       "Content-Type":
         "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
       "Content-Disposition": `attachment; filename="${filename}"`,
-      ...NO_CACHE,
     },
   });
 }

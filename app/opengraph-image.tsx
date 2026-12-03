@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import {
+  CV_CONTACT,
   CV_NAME,
   CV_RESUME_TITLE,
   LINKEDIN_HEADLINE,
@@ -83,7 +84,7 @@ export default function Image() {
             color: "#00ffaa",
           }}
         >
-          <span>jayanthgb.vercel.app</span>
+          <span>{CV_CONTACT.portfolio.host}</span>
         </div>
       </div>
     ),

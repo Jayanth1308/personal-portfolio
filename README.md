@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Jayanth G B — DevOps / SRE portfolio
 
-## Getting Started
+Source for **[jayanthgb.vercel.app](https://jayanthgb.vercel.app)**: portfolio, case studies, an interactive infrastructure lab, and a resume that is generated from the same content as the site.
 
-First, run the development server:
+[![CI](https://github.com/Jayanth1308/personal-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/Jayanth1308/personal-portfolio/actions/workflows/ci.yml)
+[![Production smoke check](https://github.com/Jayanth1308/personal-portfolio/actions/workflows/smoke.yml/badge.svg)](https://github.com/Jayanth1308/personal-portfolio/actions/workflows/smoke.yml)
+
+## What is here
+
+| Route | What it is |
+|---|---|
+| `/` | Portfolio: experience, key achievements, case studies, skills, writing, contact |
+| `/work/[slug]` | Case studies (problem → approach → outcome), each with its own share image |
+| `/play` | Wire a fleet on a canvas; generates a Kubernetes manifest, Terraform and an alert check |
+| `/cv` | Full resume, print-friendly |
+| `/api/cv/pdf`, `/api/cv/docx` | One-page ATS resume, built once per deploy |
+
+## One source of truth
+
+Every claim lives in two files. The site, `/cv`, the PDF and the DOCX all render from them, so they cannot drift apart.
+
+- `lib/cv-content.ts`: title, summary, achievements, experience, skills, contact, writing
+- `lib/case-studies.ts`: case studies, each optionally linked to a small public example repo
+
+## Pipeline
+
+- **CI** (`.github/workflows/ci.yml`): lint, typecheck, build, a check that the resume PDF is exactly one page, and `npm audit` on every push and PR.
+- **Deploy:** Vercel Git integration. `main` goes to production; PRs get preview URLs. Roll back with Vercel Instant Rollback.
+- **Synthetic check** (`.github/workflows/smoke.yml`): every 3 hours, hits the live pages and verifies both resume downloads are real files.
+- **Dependencies:** Dependabot, weekly and grouped.
+- **Observability:** Vercel Web Analytics (with `resume_download`, `book_call` and `github_open` events) and Speed Insights.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+nvm use            # Node 20
+npm ci
+npm run dev        # http://localhost:3000
+npm run lint && npm run typecheck && npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Built with Next.js 16 (App Router), React 19, Tailwind CSS 4, framer-motion, `@react-pdf/renderer` and `docx`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [`AUFDIR.md`](AUFDIR.md) for the full technical reference, audit and runbooks.

@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Build
+        run: npm run build
+      - name: Resume is one page
+        run: |
+          npx next start -p 3000 &
+          for i in $(seq 1 30); do curl -sf -o /dev/null http://localhost:3000/ && break; sleep 1; done
+          curl -sf -o resume.pdf http://localhost:3000/api/cv/pdf
+          pages=$(python3 -c "import re,sys; print(len(re.findall(rb'/Type\s*/Page(?!s)', open('resume.pdf','rb').read())))")
+          echo "PDF pages: $pages"
+          test "$pages" -eq 1
+      - name: Dependency audit (production, high and above)
+        run: npm audit --omit=dev --audit-level=high
