@@ -18,7 +18,7 @@ export const CV_RESUME_TITLE =
   "DevOps / Site Reliability Engineer — Kubernetes, Multi-cloud & Observability";
 
 export const CV_LOCATION_LINE =
-  "Coimbatore, Tamil Nadu, India · +91-9952910324";
+  "Coimbatore, Tamil Nadu, India · +91-9952910324 · Open to full-time, contract & freelance · Remote or hybrid";
 
 export const CV_PHONE = "+91-9952910324";
 
@@ -27,11 +27,14 @@ export const SITE_URL = "https://jayanthgb.vercel.app";
 
 /** Copy to your LinkedIn headline to match ATS resume messaging. */
 export const LINKEDIN_HEADLINE =
-  "DevOps / SRE · Kubernetes & Multi-cloud · 100+ nodes · 95–99% uptime · Grafana · Terraform · On-call";
+  "DevOps / SRE · Kubernetes & Multi-cloud · 100+ nodes · 95–99% uptime · Grafana · Terraform · On-call · Open to full-time, contract & freelance";
 
 /** Hero badge + contact availability — full-time, contract, freelance. */
 export const AVAILABILITY_TAG =
   "Open to full-time · contract · freelance";
+
+/** The three ways to work together, shown as badges in the hero. */
+export const WORK_MODES = ["Full-time", "Contract", "Freelance"] as const;
 
 export const AVAILABILITY_DETAIL =
   "DevOps / SRE roles — remote or hybrid · IST (UTC+5:30)";

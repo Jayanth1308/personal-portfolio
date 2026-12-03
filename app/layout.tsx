@@ -24,7 +24,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: `${CV_NAME} | ${CV_JOB_TITLE}`,
   description:
-    "DevOps / SRE engineer — Kubernetes, multi-cloud, observability. 100+ nodes, 95–99% uptime, 40% lower MTTR. Portfolio, case studies, and resume.",
+    "DevOps / SRE engineer — Kubernetes, multi-cloud, observability. 100+ nodes, 95–99% uptime, 40% lower MTTR. Open to full-time, contract, and freelance work.",
   metadataBase: new URL(SITE_URL),
   creator: CV_NAME,
 };

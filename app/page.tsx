@@ -22,7 +22,7 @@ import RecruiterBar from "@/components/portfolio/RecruiterBar";
 
 export const metadata: Metadata = {
   title: `${CV_NAME} | ${CV_RESUME_TITLE}`,
-  description: `${CV_JOB_TITLE} with ${YEARS_EXPERIENCE} running production Kubernetes and multi-cloud infrastructure — 100+ nodes, 95–99% uptime, 40% lower MTTR. Case studies, resume, and contact.`,
+  description: `${CV_JOB_TITLE} with ${YEARS_EXPERIENCE} running production Kubernetes and multi-cloud infrastructure — 100+ nodes, 95–99% uptime, 40% lower MTTR. Open to full-time, contract, and freelance work.`,
   openGraph: {
     title: `${CV_NAME} | DevOps / SRE`,
     description: LINKEDIN_HEADLINE,

@@ -9,6 +9,7 @@ import {
   CV_CONTACT,
   CV_LOCATION,
   HERO_LEAD,
+  WORK_MODES,
   YEARS_EXPERIENCE,
   HERO_SUPPORT,
 } from "@/lib/cv-content";
@@ -68,10 +69,23 @@ export default function Hero() {
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="mb-6 flex flex-col gap-1 font-mono text-xs text-muted"
+            className="mb-6 flex flex-col gap-3 font-mono text-xs text-muted"
           >
             <span>{CV_LOCATION} · Remote or hybrid · IST</span>
-            <span>{AVAILABILITY_TAG}</span>
+            <span className="flex flex-wrap items-center gap-2" aria-label={AVAILABILITY_TAG}>
+              <span className="flex items-center gap-2 text-heading">
+                <span className="live-dot inline-block h-1.5 w-1.5 rounded-full bg-dash-green" />
+                Available for
+              </span>
+              {WORK_MODES.map((mode) => (
+                <span
+                  key={mode}
+                  className="rounded-full border border-dash-green/40 bg-dash-green/10 px-2.5 py-1 text-[11px] text-dash-green-soft"
+                >
+                  {mode}
+                </span>
+              ))}
+            </span>
           </motion.p>
 
           <motion.div
