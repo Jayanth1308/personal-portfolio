@@ -74,6 +74,15 @@ export const CV_CONTACT = {
 /** Writing shown on the portfolio. Newest first. */
 export const BLOG_POSTS = [
   {
+    title:
+      "Post-Quantum for DevOps Engineers: What to Change in TLS, SSH and Your Node Fleet",
+    url: "https://medium.com/@jayanth2k2/post-quantum-for-devops-engineers-what-to-change-in-tls-ssh-and-your-node-fleet-4da2c197ab88",
+    platform: "Medium",
+    label: "Dec 2026",
+    excerpt:
+      "Quantum-safe encryption already ships in OpenSSL and OpenSSH. A practical checklist for infrastructure teams: hybrid TLS, SSH baselines, key inventory, and capacity for bigger signatures.",
+  },
+  {
     title: "5 DevOps Concepts I Wish Someone Had Explained to Me Like This",
     url: "https://medium.com/@jayanth2k2/5-devops-concepts-i-wish-someone-had-explained-to-me-like-this-09a4af13965e",
     platform: "Medium",

@@ -15,7 +15,7 @@ export default function BlogSection() {
         description="Notes on production infrastructure, and the concepts I wish someone had explained with a simple picture."
       />
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {BLOG_POSTS.map((post, i) => (
           <motion.a
             key={post.url}
