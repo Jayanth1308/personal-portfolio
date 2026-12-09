@@ -14,6 +14,7 @@ import SkillMarquee from "@/components/portfolio/SkillMarquee";
 import ServicesSection from "@/components/portfolio/ServicesSection";
 import ExperienceSection from "@/components/portfolio/ExperienceSection";
 import SystemsSection from "@/components/portfolio/SystemsSection";
+import ProjectsSection from "@/components/portfolio/ProjectsSection";
 import EducationSection from "@/components/portfolio/EducationSection";
 import BlogSection from "@/components/portfolio/BlogSection";
 import CvSection from "@/components/portfolio/CvSection";
@@ -67,6 +68,7 @@ export default function Home() {
         <Hero />
         <SkillMarquee />
         <SystemsSection />
+        <ProjectsSection />
         <ExperienceSection />
         <ServicesSection />
         <SkillGrid />
