@@ -39,6 +39,15 @@ const PROJECTS: Project[] = [
     proof: "Tested against real Prometheus, Alertmanager and a kind cluster",
     tags: ["MCP", "Python", "Kubernetes", "On-call"],
   },
+  {
+    name: "eks-gitops-platform",
+    url: "https://github.com/Jayanth1308/eks-gitops-platform",
+    title: "EKS platform with GitOps",
+    summary:
+      "Terraform builds the VPC, EKS on spot nodes and Pod Identity, then hands off to Argo CD. Add-ons switch on per cluster through labels, admission rules are CEL, and teardown waits for load balancers so nothing keeps billing.",
+    proof: "Trivy scan; every commit synced and policy-tested on kind",
+    tags: ["AWS", "Terraform", "Argo CD", "GitOps"],
+  },
 ];
 
 const cardClass =
@@ -53,7 +62,7 @@ export default function ProjectsSection() {
         description="Personal projects, built in the open with tests and CI. They are not production systems; each README says what is tested and what is not."
       />
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2">
         {PROJECTS.map((p) => (
           <a
             key={p.name}
