@@ -262,17 +262,15 @@ export const WORK_EXPERIENCE_RESUME: CvWorkExperience[] = [
     bullets: [
       "Operate 100+ validator nodes and 50+ RPC endpoints across GCP, DigitalOcean, and Latitude.sh bare metal at 95–99% uptime, with HA, load balancing, and failover.",
       "Cut MTTR by 40% and noisy alerts by ~70% with Grafana, Prometheus, Alertmanager, and SLO/SLA dashboards; standardized per-chain RPC alerting (Ethereum, Arbitrum).",
-      "Led the migration to single-service Kubernetes deployments with HashiCorp Vault secrets, improving fault isolation, scaling, and per-service observability.",
+      "Led the migration to single-service Kubernetes deployments (Helm, HashiCorp Vault secrets), improving fault isolation, scaling, and per-service observability.",
       "Automate infrastructure with Terraform and Ansible; run CI/CD (Jenkins, GitHub Actions, Cloud Build) and ArgoCD GitOps deployments (staging, production).",
-      "Hardened ephemeral GitHub Actions runners: refreshed images, fixed self-update shutdowns, added canary rollouts.",
+      "Built QA test-automation pipelines in CI for multiple teams; hardened ephemeral GitHub Actions runners (fresh images, canary rollouts).",
       "Own end-to-end DevOps for Supranova.ai cross-chain services, incl. the SupraNova reverse bridge's off-chain components, and support Playbook (AutoFi on Supra).",
       "Production on-call for P1/P2 incidents: lead cross-functional response, RCA, and follow-ups.",
       "Configured IAM and SSO; run a 3-node production Vault Raft cluster; run daily Trivy image scans, nightly dependency scans, weekly external scans, and Renovate; built a read-only cloud security scanner that tracks findings to remediation.",
-      "Built billing exporters (DigitalOcean, GCP, Latitude.sh) feeding an AI-assisted FinOps cost dashboard.",
       "Built AI-assisted triage that summarizes incoming bug bounty reports for reviewers.",
-      "Cut infrastructure costs through self-hosted Elestio, ScaleGrid, and migrations; continue optimizing spend.",
-      "Work with Cloudflare (Workers, R2, domains) and OpenTelemetry.",
-      "Use AI daily in engineering work (Claude Code with custom subagents and hooks).",
+      "Cut infrastructure costs via self-hosted Elestio, ScaleGrid, and migrations; built billing exporters (DigitalOcean, GCP, Latitude.sh) feeding an AI-assisted FinOps dashboard.",
+      "Work with Cloudflare (Workers, R2, domains) and OpenTelemetry; use AI daily (Claude Code, subagents, hooks).",
     ],
   },
   {
@@ -359,11 +357,11 @@ export const TECHNICAL_SKILLS_RESUME: CvSkillLine[] = [
   },
   {
     label: "Containers & Orchestration:",
-    value: "Docker, Kubernetes (CronJobs, Services, LoadBalancers, observability stacks), Linux/Ubuntu",
+    value: "Docker, Kubernetes, Helm (CronJobs, Services, LoadBalancers, observability stacks), Linux/Ubuntu",
   },
   {
     label: "Infrastructure as Code, CI/CD & Scripting:",
-    value: "Terraform, Ansible, Bash, Python, YAML, Jenkins, GitHub Actions, Cloud Build, ArgoCD (GitOps), Git",
+    value: "Terraform, Ansible, Bash, Python, YAML, Jenkins, GitHub Actions, Cloud Build, ArgoCD (GitOps), QA test automation, Git",
   },
   {
     label: "Observability & Messaging:",
@@ -379,9 +377,13 @@ export const TECHNICAL_SKILLS_RESUME: CvSkillLine[] = [
       "IAM, SSO, HashiCorp Vault (Raft), Trivy, Renovate, GCP SCC, multi-cloud security scans, security hardening",
   },
   {
-    label: "Domain & Leadership:",
+    label: "Blockchain Infrastructure:",
     value:
-      "Blockchain network infrastructure (RPC, validator, full nodes; mainnet + testnet): Ethereum, Arbitrum, Polygon, Avalanche, Base, Linea, Blast, XDC, NeoX, Hedera, Aptos; Move VM, EVM; on-call, incident leadership",
+      "RPC, validator, and full nodes (mainnet + testnet): Ethereum, Arbitrum, Polygon, Avalanche, Base, Linea, Blast, XDC, NeoX, Hedera, Aptos; Move VM, EVM",
+  },
+  {
+    label: "Leadership:",
+    value: "On-call, incident leadership, cross-functional collaboration",
   },
 ];
 
