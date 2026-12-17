@@ -186,15 +186,15 @@ export const PROFESSIONAL_SUMMARY =
 
 /** One-page ATS summary — broad DevOps/SRE framing, blockchain as the domain. */
 export const PROFESSIONAL_SUMMARY_RESUME =
-  "DevOps / Site Reliability Engineer with 2.5+ years of production ownership of Kubernetes, Terraform, and multi-cloud infrastructure (GCP, DigitalOcean, bare metal; AWS familiar). " +
-  "Operates 100+ validator nodes and 50+ RPC endpoints at 95–99% uptime; cut MTTR by 40% and alert noise by ~70% through Grafana, Prometheus, and Alertmanager standardization. " +
-  "Experienced in CI/CD (Jenkins, GitHub Actions, Cloud Build), HashiCorp Vault, IAM/SSO, P1/P2 incident leadership, and FinOps cost visibility.";
+  "DevOps / SRE (Kubernetes, Terraform, GCP) with 2.5+ years of production ownership of multi-cloud infrastructure (GCP, DigitalOcean, bare metal; AWS familiar). " +
+  "Operates 100+ validator nodes and 50+ RPC endpoints at 95–99% uptime with Grafana, Prometheus, and Alertmanager observability. " +
+  "Experienced in Infrastructure as Code, CI/CD (Jenkins, GitHub Actions, Cloud Build), GitOps (ArgoCD), HashiCorp Vault, IAM/SSO, P1/P2 incident leadership, and FinOps cost visibility.";
 
 export const CORE_COMPETENCIES =
   "High Availability · SRE · On-call & incident management · Incident leadership · Cross-functional collaboration · Infrastructure automation · Observability · FinOps · Distributed systems · Linux (Ubuntu) · Kubernetes · HashiCorp Vault · Multi-chain RPC · Git · YAML";
 
 export const CORE_COMPETENCIES_RESUME =
-  "High Availability · SRE · On-call · Kubernetes · Terraform · Ansible · Observability · FinOps · Linux · CI/CD · Incident leadership · Multi-cloud";
+  "High Availability · SRE · On-call · Kubernetes · Terraform · Ansible · Observability · FinOps · CI/CD · Multi-cloud";
 
 /** Highlight metrics up front — ordered by what a hiring manager scans for first. */
 export const KEY_ACHIEVEMENTS = [
@@ -256,30 +256,36 @@ export const WORK_EXPERIENCE: CvWorkExperience[] = [
 /** Trimmed experience for one-page ATS PDF/DOCX — portfolio keeps full WORK_EXPERIENCE. */
 export const WORK_EXPERIENCE_RESUME: CvWorkExperience[] = [
   {
-    company: "Supra",
+    company: "Supra, India",
     dateRange: "Oct 2025 – Present",
     role: "DevOps Engineer (Blockchain)",
     bullets: [
       "Operate 100+ validator nodes and 50+ RPC endpoints across GCP, DigitalOcean, and Latitude.sh bare metal at 95–99% uptime, with HA, load balancing, and failover.",
-      "Cut MTTR by 40% and false positives by ~30% with Grafana, Prometheus, and Alertmanager monitoring; standardized multi-chain RPC alerting (Ethereum, Arbitrum), reducing noisy alerts by ~70%.",
+      "Cut MTTR by 40% and noisy alerts by ~70% with Grafana, Prometheus, Alertmanager, and SLO/SLA dashboards; standardized per-chain RPC alerting (Ethereum, Arbitrum).",
       "Led the migration to single-service Kubernetes deployments with HashiCorp Vault secrets, improving fault isolation, scaling, and per-service observability.",
-      "Automate infrastructure with Terraform and Ansible and run Git-based CI/CD (Jenkins, GitHub Actions, Cloud Build), including a fully automated Move VM + EVM network bring-up with Grafana.",
-      "Hardened ephemeral GitHub Actions runners: refreshed images, fixed shutdowns during self-update, added Prometheus/Grafana monitoring and canary rollouts.",
-      "Own end-to-end DevOps for Supranova.ai cross-chain services, including the off-chain components of the SupraNova reverse bridge (live between Supra and Ethereum), and support infrastructure for Playbook (AutoFi on Supra).",
-      "Production on-call for P1/P2 incidents: lead cross-functional response, RCA, and follow-up actions.",
-      "Configured IAM and SSO; built a read-only, scheduled cloud security scanner that tracks every finding to remediation.",
-      "Built an AI-assisted FinOps cost dashboard for the whole infrastructure and AI-assisted triage for incoming bug bounty reports.",
+      "Automate infrastructure with Terraform and Ansible; run CI/CD (Jenkins, GitHub Actions, Cloud Build) and ArgoCD GitOps deployments (staging, production).",
+      "Hardened ephemeral GitHub Actions runners: refreshed images, fixed self-update shutdowns, added canary rollouts.",
+      "Own end-to-end DevOps for Supranova.ai cross-chain services, incl. the SupraNova reverse bridge's off-chain components, and support Playbook (AutoFi on Supra).",
+      "Production on-call for P1/P2 incidents: lead cross-functional response, RCA, and follow-ups.",
+      "Configured IAM and SSO; run a 3-node production Vault Raft cluster; run daily Trivy image scans, nightly dependency scans, weekly external scans, and Renovate; built a read-only cloud security scanner that tracks findings to remediation.",
+      "Built billing exporters (DigitalOcean, GCP, Latitude.sh) feeding an AI-assisted FinOps cost dashboard.",
+      "Built AI-assisted triage that summarizes incoming bug bounty reports for reviewers.",
+      "Cut infrastructure costs through self-hosted Elestio, ScaleGrid, and migrations; continue optimizing spend.",
+      "Work with Cloudflare (Workers, R2, domains) and OpenTelemetry.",
+      "Use AI daily in engineering work (Claude Code with custom subagents and hooks).",
     ],
   },
   {
-    company: "Supra",
+    company: "Supra, India",
     dateRange: "Mar 2024 – Sep 2025",
     role: "Associate DevOps Engineer (Blockchain)",
     bullets: [
-      "Deployed and maintained Full Node and RPC infrastructure on Linux (Ubuntu) across GCP, DigitalOcean, and Latitude.sh, including HA and load balancer configuration.",
-      "Built Grafana dashboards and Prometheus/log-based alerting; contributed to Terraform, Ansible, and CI/CD pipelines (Jenkins, GitHub Actions).",
-      "Supported Git-based releases for Supranova.ai cross-chain services with blockchain and backend teams, including incident response.",
-      "Analysed GCP Security Command Center findings and partnered on remediation; documented runbooks and on-call procedures.",
+      "Deployed and maintained Full Node and RPC infrastructure on Ubuntu across GCP, DigitalOcean, and Latitude.sh.",
+      "Set up and deployed ecosystem projects, maintained their uptime, and took part in migration activities.",
+      "Contributed to Terraform and Ansible automation: wrote Terraform scripts and maintained IaC for all deployments.",
+      "Managed Cloudflare domains, Workers and R2; cut costs by setting up self-hosted Elestio services and ScaleGrid databases.",
+      "Built Grafana dashboards and Prometheus/log-based alerting; instrumented services with OpenTelemetry.",
+      "Debugged production issues with AI assistance and hands-on; supported Supranova.ai releases; wrote runbooks.",
     ],
   },
 ];
@@ -313,7 +319,7 @@ export const TECHNICAL_SKILLS: CvSkillLine[] = [
   },
   {
     label: "CI/CD & Version Control:",
-    value: "Jenkins, GitHub Actions, Cloud Build, Git",
+    value: "Jenkins, GitHub Actions, Cloud Build, ArgoCD (GitOps, staging and production), Git",
   },
   {
     label: "Monitoring & Observability:",
@@ -327,7 +333,11 @@ export const TECHNICAL_SKILLS: CvSkillLine[] = [
   {
     label: "Identity, Access & Security:",
     value:
-      "IAM, SSO, HashiCorp Vault, GCP Security Command Center (SCC), cloud security scanning, security hardening",
+      "IAM, SSO, HashiCorp Vault (Raft), Trivy, Renovate, GCP Security Command Center (SCC), cloud security scanning, security hardening",
+  },
+  {
+    label: "AI-assisted engineering:",
+    value: "Claude Code (subagents, hooks), ChatGPT, Gemini, AI-assisted FinOps and triage tooling",
   },
   {
     label: "Blockchain Infrastructure:",
@@ -345,29 +355,33 @@ export const TECHNICAL_SKILLS: CvSkillLine[] = [
 export const TECHNICAL_SKILLS_RESUME: CvSkillLine[] = [
   {
     label: "Cloud & Platforms:",
-    value: "GCP, DigitalOcean, Latitude.sh (bare metal), AWS (familiar), Linux/Ubuntu",
+    value: "GCP, DigitalOcean, Latitude.sh, Cloudflare (Workers, R2, domains), Elestio, ScaleGrid, AWS (familiar)",
   },
   {
     label: "Containers & Orchestration:",
-    value: "Docker, Kubernetes (CronJobs, Services, LoadBalancers, observability stacks)",
+    value: "Docker, Kubernetes (CronJobs, Services, LoadBalancers, observability stacks), Linux/Ubuntu",
   },
   {
-    label: "IaC, CI/CD & Scripting:",
-    value: "Terraform, Ansible, Bash, Python, YAML, Jenkins, GitHub Actions, Cloud Build, Git",
+    label: "Infrastructure as Code, CI/CD & Scripting:",
+    value: "Terraform, Ansible, Bash, Python, YAML, Jenkins, GitHub Actions, Cloud Build, ArgoCD (GitOps), Git",
   },
   {
     label: "Observability & Messaging:",
-    value: "Grafana, Prometheus, Alertmanager, Loki, InfluxDB, RabbitMQ",
+    value: "Grafana, Prometheus, Alertmanager, Loki, OpenTelemetry, InfluxDB, RabbitMQ, Valkey",
+  },
+  {
+    label: "AI-assisted engineering:",
+    value: "Claude Code (subagents, hooks), ChatGPT, Gemini, AI-assisted FinOps and triage tooling",
   },
   {
     label: "Security & Access:",
     value:
-      "IAM, SSO, HashiCorp Vault, GCP SCC, multi-cloud security scans, security hardening",
+      "IAM, SSO, HashiCorp Vault (Raft), Trivy, Renovate, GCP SCC, multi-cloud security scans, security hardening",
   },
   {
     label: "Domain & Leadership:",
     value:
-      "RPC, validator, and full nodes (mainnet + testnet): Ethereum, Arbitrum, Polygon, Avalanche, Base, Linea, Blast, XDC, NeoX, Hedera, Aptos; Move VM, EVM; on-call, incident leadership",
+      "Blockchain network infrastructure (RPC, validator, full nodes; mainnet + testnet): Ethereum, Arbitrum, Polygon, Avalanche, Base, Linea, Blast, XDC, NeoX, Hedera, Aptos; Move VM, EVM; on-call, incident leadership",
   },
 ];
 
