@@ -75,6 +75,15 @@ export const CV_CONTACT = {
 export const BLOG_POSTS = [
   {
     title:
+      "Kubernetes 1.38 Is Out: What a DevOps Engineer Should Check Before Upgrading",
+    url: "https://medium.com/@jayanth2k2/kubernetes-1-38-is-out-what-a-devops-engineer-should-check-before-upgrading-48f6e44c9422",
+    platform: "Medium",
+    label: "Dec 2026",
+    excerpt:
+      "What changed in v1.38, “The Lotus of the Heart”: Pod-level resources, kubectl on WebSockets and streaming lists, plus a five-point checklist of what can break before you upgrade.",
+  },
+  {
+    title:
       "Post-Quantum for DevOps Engineers: What to Change in TLS, SSH and Your Node Fleet",
     url: "https://medium.com/@jayanth2k2/post-quantum-for-devops-engineers-what-to-change-in-tls-ssh-and-your-node-fleet-4da2c197ab88",
     platform: "Medium",
